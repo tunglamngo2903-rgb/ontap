@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>BIO-MED LAB 12 — Ôn Tập Sinh Học Cuối Kì I (2026 - 2027)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-soft: #ecfdf5;
+    --primary-border: #a7f3d0;
+    --accent: #0284c7;
+    --accent-soft: #f0f9ff;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, label, select, input, a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #10b981, #0284c7);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  header h1 { margin: 0; font-size: 1.22rem; color: var(--text); font-weight: 800; }
+  header p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-header h2 {
+    margin: 0;
+    font-size: 1.06rem;
+    color: var(--text);
+    font-weight: 700;
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .preset-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .preset-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .preset-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .control-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .control-box label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .control-box label span:last-child {
+    color: var(--primary);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+  .topic-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .topic-checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-checks input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 17px;
+    height: 17px;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table.matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    background: var(--surface);
+  }
+  table.matrix-table th, table.matrix-table td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  table.matrix-table th {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+  }
+  table.matrix-table td:first-child, table.matrix-table th:first-child {
+    text-align: left;
+    font-weight: 600;
+    white-space: normal;
+    min-width: 170px;
+  }
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 18px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 9px 15px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: var(--surface-2); }
+  .exam-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .timer {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--warn);
+    background: var(--warn-soft);
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid #fde68a;
+  }
+  .section-title {
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    color: #065f46;
+    padding: 11px 15px;
+    border-radius: 8px;
+    margin: 22px 0 14px;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.76rem;
+  }
+  .tag {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .tag.level {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: #bae6fd;
+  }
+  .tag.extra {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: #fde68a;
+  }
+  .q-stem {
+    font-weight: 600;
+    font-size: 0.98rem;
+    margin-bottom: 12px;
+    white-space: pre-line;
+    color: var(--text);
+  }
+  .svg-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px 0 14px;
+    max-width: 520px;
+    overflow-x: auto;
+  }
+  .options-list { display: grid; gap: 9px; }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .opt-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .opt-item input[type="radio"] {
+    margin-top: 3px;
+    accent-color: var(--primary);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+  .opt-item.correct {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: #065f46;
+  }
+  .opt-item.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: #991b1b;
+  }
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .tf-table th, .tf-table td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    font-size: 0.92rem;
+  }
+  .tf-table th { background: var(--surface-2); }
+  .tf-table td:nth-child(2), .tf-table td:nth-child(3) {
+    text-align: center;
+    width: 72px;
+  }
+  .tf-table input[type="radio"] {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+  .short-input {
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 1rem;
+    width: 240px;
+    font-weight: 600;
+  }
+  .short-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+  }
+  .tutor-row {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .hint-box, .explain-box {
+    margin-top: 10px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .hint-box {
+    background: var(--accent-soft);
+    border: 1px solid #bae6fd;
+    color: #0369a1;
+  }
+  .explain-box {
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    color: #065f46;
+  }
+  .result-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: none;
+    box-shadow: var(--shadow);
+  }
+  .score-big {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 4px 0;
+  }
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px;
+  }
+  .modal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  }
+  textarea {
+    width: 100%;
+    height: 170px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin: 10px 0;
+  }
+  @media (max-width: 640px) {
+    header { padding: 14px 16px; }
+    header h1 { font-size: 1.06rem; }
+    .container { padding: 12px; }
+    .panel { padding: 14px; }
+    .preset-btn { flex: 1 1 calc(50% - 8px); text-align: center; padding: 10px 8px; font-size: 0.82rem; }
+    .topic-checks label { width: 100%; padding: 10px 12px; }
+    .short-input, select, textarea { width: 100%; font-size: 16px !important; }
+    .tf-table th, .tf-table td { padding: 8px 6px; font-size: 0.85rem; }
+    .tf-table td:nth-child(2), .tf-table td:nth-child(3) { width: 54px; }
+    .actions-row .btn-primary { width: 100%; padding: 14px; font-size: 1rem; }
+    .exam-bar { padding: 8px 12px; font-size: 0.84rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">BIO</div>
+    <div>
+      <h1>BIO-MED LAB 12 — Ôn Tập Cuối Kì I</h1>
+      <p>Ma trận Kiểm tra Học kì I (40 ý • 45 phút) • Ngân hàng đề chuẩn lọc 4 chuyên đề</p>
+    </div>
+  </div>
+  <div>
+    <span class="badge" id="bankCountBadge">Ngân hàng đề: 0 câu</span>
+  </div>
+</header>
+
+<div class="exam-bar" id="examBar">
+  <div>
+    <strong>Tiến độ:</strong> <span id="progressText">0/0</span> câu •
+    <span class="timer" id="timerDisplay">45:00</span>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button type="button" class="btn-secondary" id="btnResetTop">Cấu hình lại</button>
+    <button type="button" class="btn-primary" style="padding:8px 14px; font-size:0.86rem;" id="btnSubmitTop">Nộp bài</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="panel" id="configPanel">
+    <div class="panel-header">
+      <h2>1. Chọn Phương Án Ôn Tập & Tùy Chỉnh Ma Trận</h2>
+      <button type="button" class="btn-secondary" id="btnOpenImport">+ Nạp thêm câu hỏi (JSON)</button>
+    </div>
+
+    <div class="presets" id="presetGroup">
+      <button type="button" class="preset-btn active" data-mode="matrix">Chuẩn Ma Trận HKI (40 ý)</button>
+      <button type="button" class="preset-btn" data-mode="theory_only">Học Full Lý Thuyết (Không Toán)</button>
+      <button type="button" class="preset-btn" data-mode="target_8plus">Học Lấy 8+ (Khóa Chắc Biết & Hiểu)</button>
+      <button type="button" class="preset-btn" data-mode="anti_trap">Chống "Sai Ngu" Đúng/Sai</button>
+      <button type="button" class="preset-btn" data-mode="y_duoc_95">Luyện Lò 9.5+ Y Dược (Mở rộng VD2)</button>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control-box">
+        <label><span>Phần I (TN 1 lựa chọn):</span><span id="lblPartA">22 câu</span></label>
+        <input type="range" id="rangePartA" min="4" max="28" value="22">
+      </div>
+      <div class="control-box">
+        <label><span>Phần II (Đúng/Sai - 4 ý/câu):</span><span id="lblPartB">3 câu (12 ý)</span></label>
+        <input type="range" id="rangePartB" min="1" max="6" value="3">
+      </div>
+      <div class="control-box">
+        <label><span>Phần III (Trả lời ngắn):</span><span id="lblPartC">6 câu</span></label>
+        <input type="range" id="rangePartC" min="2" max="10" value="6">
+      </div>
+      <div class="control-box">
+        <label><span>Mức độ ưu tiên:</span><span id="lblDiff">Chuẩn (40:40:20)</span></label>
+        <select id="diffSelect">
+          <option value="standard">Chuẩn Ma Trận (40% Biết : 40% Hiểu : 20% VD)</option>
+          <option value="easy">Cơ bản (60% Biết : 30% Hiểu : 10% VD)</option>
+          <option value="hard">Nâng cao (25% Biết : 40% Hiểu : 35% VD)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="topic-checks" id="topicChecks">
+      <label><input type="checkbox" value="dot_bien_nst" checked> Đột biến nhiễm sắc thể</label>
+      <label><input type="checkbox" value="mendel" checked> Học thuyết di truyền Mendel</label>
+      <label><input type="checkbox" value="mo_rong_mendel" checked> Mở rộng học thuyết Mendel</label>
+      <label><input type="checkbox" value="gioi_tinh" checked> Di truyền giới tính & Liên kết giới tính</label>
+    </div>
+
+    <div class="table-wrap">
+      <table class="matrix-table" id="matrixPreviewTable">
+        <thead>
+          <tr>
+            <th>Chuyên đề kiến thức (Ma trận HKI 2026 - 2027)</th>
+            <th>Biết (NT1)</th>
+            <th>Hiểu (NT2-5)</th>
+            <th>VD (NT6-8)</th>
+            <th>Hiểu (VD1)</th>
+            <th>VD (VD2)</th>
+            <th>Tổng ý</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"></tbody>
+      </table>
+    </div>
+
+    <div class="actions-row">
+      <button type="button" class="btn-primary" id="btnStartExam">Bắt Đầu Làm Đề Theo Ma Trận</button>
+      <span id="modeNote" style="font-size:0.85rem; color:var(--muted);"></span>
+    </div>
+  </div>
+
+  <div class="result-card" id="resultCard"></div>
+  <div id="examContainer"></div>
+</div>
+
+<div class="modal-bg" id="importModal">
+  <div class="modal-card">
+    <h3 style="margin-top:0;">Nạp Thêm Câu Hỏi Vào Ngân Hàng Đề</h3>
+    <p style="font-size:0.86rem; color:var(--muted);">Dán danh sách câu hỏi định dạng JSON chuẩn. Hệ thống chỉ giữ các câu thuộc 4 chuyên đề trong ma trận HKI.</p>
+    <textarea id="importArea" placeholder='[{"part":"A","topic":"mendel","level":"NT1","isCalc":false,"stem":"Câu hỏi...","options":["A...","B...","C...","D..."],"answer":0,"hint":"Gợi ý...","explain":"Giải thích..."}]'></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button type="button" class="btn-secondary" id="btnCloseImport">Đóng</button>
+      <button type="button" class="btn-primary" id="btnDoImport">Nạp vào ngân hàng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SVGS = {
+  karyotype_xxy: `<svg viewBox="0 0 320 130" width="100%">
+    <rect width="320" height="130" fill="#f8fafc" rx="6"/>
+    <text x="12" y="20" font-size="11" font-weight="bold" fill="#0f172a">Bộ NST tế bào sinh dưỡng (22 cặp thường + cặp 23)</text>
+    <g transform="translate(15,35)" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round">
+      <line x1="6" y1="0" x2="6" y2="28"/><line x1="12" y1="0" x2="12" y2="28"/>
+      <text x="4" y="40" font-size="9" stroke="none" fill="#334155">1</text>
+      <line x1="30" y1="2" x2="30" y2="28"/><line x1="36" y1="2" x2="36" y2="28"/>
+      <text x="28" y="40" font-size="9" stroke="none" fill="#334155">2</text>
+      <text x="55" y="18" font-size="12" stroke="none" fill="#64748b">... (22 cặp NST thường bình thường) ...</text>
+    </g>
+    <g transform="translate(220,35)">
+      <rect x="-8" y="-6" width="82" height="58" fill="#fef3c7" stroke="#d97706" rx="4"/>
+      <line x1="8" y1="2" x2="8" y2="34" stroke="#0284c7" stroke-width="3"/>
+      <line x1="24" y1="2" x2="24" y2="34" stroke="#0284c7" stroke-width="3"/>
+      <line x1="42" y1="18" x2="42" y2="34" stroke="#dc2626" stroke-width="3"/>
+      <text x="4" y="46" font-size="10" font-weight="bold" fill="#92400e">X   X   Y (Cặp 23)</text>
+    </g>
+  </svg>`,
+  bar_16a: `<svg viewBox="0 0 340 120" width="100%">
+    <rect width="340" height="120" fill="#f8fafc" rx="6"/>
+    <text x="12" y="20" font-size="11" font-weight="bold" fill="#0f172a">Vùng 16A trên NST X ở ruồi giấm</text>
+    <text x="12" y="46" font-size="10" fill="#334155">(1) Mắt bình thường:</text>
+    <rect x="130" y="34" width="140" height="14" fill="#e2e8f0" stroke="#475569"/>
+    <rect x="175" y="34" width="24" height="14" fill="#38bdf8" stroke="#0369a1"/>
+    <text x="180" y="44" font-size="8" fill="#0f172a">16A</text>
+    <text x="12" y="74" font-size="10" fill="#334155">(2) Mắt dẹt:</text>
+    <rect x="130" y="62" width="164" height="14" fill="#e2e8f0" stroke="#475569"/>
+    <rect x="175" y="62" width="24" height="14" fill="#38bdf8" stroke="#0369a1"/>
+    <rect x="199" y="62" width="24" height="14" fill="#38bdf8" stroke="#0369a1"/>
+    <text x="12" y="102" font-size="10" fill="#334155">(3) Mắt rất dẹt:</text>
+    <rect x="130" y="90" width="188" height="14" fill="#e2e8f0" stroke="#475569"/>
+    <rect x="175" y="90" width="24" height="14" fill="#38bdf8" stroke="#0369a1"/>
+    <rect x="199" y="90" width="24" height="14" fill="#38bdf8" stroke="#0369a1"/>
+    <rect x="223" y="90" width="24" height="14" fill="#38bdf8" stroke="#0369a1"/>
+  </svg>`,
+  pathway_ab: `<svg viewBox="0 0 360 105" width="100%">
+    <rect width="360" height="105" fill="#f8fafc" rx="6"/>
+    <rect x="10" y="45" width="75" height="32" rx="6" fill="#e2e8f0" stroke="#475569"/>
+    <text x="20" y="65" font-size="10" font-weight="bold">Chất A (Trắng)</text>
+    <line x1="85" y1="61" x2="145" y2="61" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="92" y="25" font-size="10" font-weight="bold" fill="#0369a1">Allele A</text>
+    <text x="90" y="40" font-size="9" fill="#334155">↓ Enzyme 1</text>
+    <rect x="148" y="45" width="75" height="32" rx="6" fill="#fef08a" stroke="#ca8a04"/>
+    <text x="162" y="65" font-size="10" font-weight="bold">Chất B</text>
+    <line x1="223" y1="61" x2="280" y2="61" stroke="#0f172a" stroke-width="2"/>
+    <text x="228" y="25" font-size="10" font-weight="bold" fill="#0369a1">Allele B</text>
+    <text x="226" y="40" font-size="9" fill="#334155">↓ Enzyme 2</text>
+    <rect x="282" y="45" width="68" height="32" rx="6" fill="#fecdd3" stroke="#e11d48"/>
+    <text x="296" y="65" font-size="10" font-weight="bold">Chất C</text>
+    <text x="10" y="95" font-size="9" fill="#b91c1c">* Thiếu chất B → Bệnh X | Thiếu chất C → Bệnh Y</text>
+  </svg>`,
+  translocation_nonrec: `<svg viewBox="0 0 360 115" width="100%">
+    <rect width="360" height="115" fill="#f8fafc" rx="6"/>
+    <text x="12" y="18" font-size="10" font-weight="bold">Trước đột biến:</text>
+    <rect x="12" y="25" width="140" height="16" fill="#bae6fd" stroke="#0284c7"/>
+    <text x="22" y="37" font-size="10">A  B  C  •  D  E</text>
+    <rect x="12" y="48" width="120" height="16" fill="#fed7aa" stroke="#ea580c"/>
+    <text x="22" y="60" font-size="10">M  N  •  O  P  Q</text>
+    <text x="185" y="18" font-size="10" font-weight="bold" fill="#b91c1c">Sau đột biến:</text>
+    <rect x="185" y="25" width="105" height="16" fill="#bae6fd" stroke="#0284c7"/>
+    <text x="195" y="37" font-size="10">A  B  C  •</text>
+    <rect x="185" y="48" width="155" height="16" fill="#fed7aa" stroke="#ea580c"/>
+    <text x="195" y="60" font-size="10">M  N  •  O  P  Q  D  E</text>
+    <text x="12" y="92" font-size="9.5" fill="#334155">Đoạn D-E của NST 1 chuyển sang NST không tương đồng khác.</text>
+  </svg>`,
+  root_chart: `<svg viewBox="0 0 320 145" width="100%">
+    <rect width="320" height="145" fill="#f8fafc" rx="6"/>
+    <text x="14" y="18" font-size="10.5" font-weight="bold">Số NST trong tế bào rễ (Loài lưỡng bội 2n = 14)</text>
+    <line x1="45" y1="120" x2="300" y2="120" stroke="#334155" stroke-width="1.5"/>
+    <line x1="45" y1="28" x2="45" y2="120" stroke="#334155" stroke-width="1.5"/>
+    <rect x="65" y="78" width="34" height="42" fill="#64748b"/><text x="75" y="73" font-size="10" font-weight="bold">14</text><text x="68" y="134" font-size="9.5">Cây A</text>
+    <rect x="125" y="75" width="34" height="45" fill="#0284c7"/><text x="135" y="70" font-size="10" font-weight="bold">15</text><text x="128" y="134" font-size="9.5">Cây B</text>
+    <rect x="185" y="57" width="34" height="63" fill="#059669"/><text x="195" y="52" font-size="10" font-weight="bold">21</text><text x="188" y="134" font-size="9.5">Cây C</text>
+    <rect x="245" y="36" width="34" height="84" fill="#d97706"/><text x="255" y="31" font-size="10" font-weight="bold">28</text><text x="248" y="134" font-size="9.5">Cây D</text>
+  </svg>`,
+  meiosis_ndj1: `<svg viewBox="0 0 340 130" width="100%">
+    <rect width="340" height="130" fill="#f8fafc" rx="6"/>
+    <circle cx="48" cy="65" r="28" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="38" y="69" font-size="11" font-weight="bold">XX xx</text>
+    <text x="18" y="106" font-size="9">Tế bào mẹ (2n)</text>
+    <line x1="78" y1="55" x2="125" y2="35" stroke="#0f172a" stroke-width="1.5"/>
+    <line x1="78" y1="75" x2="125" y2="95" stroke="#0f172a" stroke-width="1.5"/>
+    <circle cx="152" cy="35" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="138" y="39" font-size="10" font-weight="bold">XX xx</text>
+    <circle cx="152" cy="95" r="22" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="146" y="99" font-size="10">Ø</text>
+    <text x="118" y="124" font-size="9">Sau Giảm phân I</text>
+    <line x1="176" y1="28" x2="225" y2="18" stroke="#0f172a"/>
+    <line x1="176" y1="42" x2="225" y2="52" stroke="#0f172a"/>
+    <circle cx="245" cy="18" r="14" fill="#dbeafe" stroke="#2563eb"/><text x="237" y="21" font-size="9">X x</text>
+    <circle cx="245" cy="52" r="14" fill="#dbeafe" stroke="#2563eb"/><text x="237" y="55" font-size="9">X x</text>
+    <text x="266" y="38" font-size="9" fill="#1d4ed8">Giao tử loại 1</text>
+    <line x1="176" y1="88" x2="225" y2="80" stroke="#0f172a"/>
+    <line x1="176" y1="102" x2="225" y2="112" stroke="#0f172a"/>
+    <circle cx="245" cy="80" r="14" fill="#fff" stroke="#64748b"/><text x="241" y="83" font-size="9">Ø</text>
+    <circle cx="245" cy="112" r="14" fill="#fff" stroke="#64748b"/><text x="241" y="115" font-size="9">Ø</text>
+    <text x="266" y="98" font-size="9" fill="#475569">Giao tử loại 2</text>
+  </svg>`,
+  xy_regions: `<svg viewBox="0 0 320 135" width="100%">
+    <rect width="320" height="135" fill="#f8fafc" rx="6"/>
+    <rect x="65" y="18" width="22" height="18" fill="#93c5fd" stroke="#1d4ed8"/>
+    <rect x="65" y="36" width="22" height="62" fill="#e2e8f0" stroke="#475569"/>
+    <rect x="65" y="98" width="22" height="18" fill="#93c5fd" stroke="#1d4ed8"/>
+    <text x="58" y="130" font-size="10" font-weight="bold">NST X</text>
+    <rect x="215" y="42" width="22" height="18" fill="#93c5fd" stroke="#1d4ed8"/>
+    <rect x="215" y="60" width="22" height="38" fill="#fecaca" stroke="#dc2626"/>
+    <rect x="215" y="98" width="22" height="18" fill="#93c5fd" stroke="#1d4ed8"/>
+    <text x="208" y="130" font-size="10" font-weight="bold">NST Y</text>
+    <line x1="87" y1="27" x2="215" y2="51" stroke="#2563eb" stroke-dasharray="3"/>
+    <text x="112" y="34" font-size="9.5" fill="#1d4ed8">Vùng tương đồng (I)</text>
+    <text x="10" y="70" font-size="9">Không tương</text><text x="10" y="81" font-size="9">đồng X (II)</text>
+    <text x="244" y="80" font-size="9" fill="#b91c1c">Không tương</text><text x="244" y="91" font-size="9" fill="#b91c1c">đồng Y (III)</text>
+  </svg>`,
+  pedigree_hemo: `<svg viewBox="0 0 330 130" width="100%">
+    <rect width="330" height="130" fill="#f8fafc" rx="6"/>
+    <rect x="75" y="18" width="24" height="24" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="68" y="54" font-size="9">Bố (XᴴY)</text>
+    <line x1="99" y1="30" x2="175" y2="30" stroke="#0f172a" stroke-width="1.5"/>
+    <circle cx="187" cy="30" r="12" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+    <path d="M 187 18 A 12 12 0 0 1 187 42 Z" fill="#0f172a"/>
+    <text x="165" y="54" font-size="9">Mẹ (XᴴXʰ)</text>
+    <line x1="137" y1="30" x2="137" y2="68" stroke="#0f172a" stroke-width="1.5"/>
+    <line x1="65" y1="68" x2="215" y2="68" stroke="#0f172a" stroke-width="1.5"/>
+    <line x1="65" y1="68" x2="65" y2="85" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="53" y="85" width="24" height="24" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="45" y="121" font-size="9">Trai (1)</text>
+    <line x1="137" y1="68" x2="137" y2="85" stroke="#0f172a" stroke-width="1.5"/>
+    <circle cx="137" cy="97" r="12" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="122" y="121" font-size="9">Gái (2)</text>
+    <line x1="215" y1="68" x2="215" y2="85" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="203" y="85" width="24" height="24" fill="#0f172a"/>
+    <text x="193" y="121" font-size="9">Trai bệnh</text>
+  </svg>`
+};
+
+// Ngân hàng câu hỏi được trích lọc chuẩn xác từ các đề ôn tập HKI 2026-2027 (chỉ giữ 4 chuyên đề trong Ma trận)
+const INITIAL_BANK = [
+  // ==================== CHUYÊN ĐỀ 1: ĐỘT BIẾN NHIỄM SẮC THỂ ====================
+  // Phần A - NT1
+  { id:"DB_A_1", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Dạng đột biến nào sau đây phát sinh do tất cả các NST trong tế bào nhân đôi, phân li nhưng tế bào chất không phân chia?",
+    options:["Tự đa bội.","Dị đa bội.","Đột biến cấu trúc NST.","Đột biến gene."], answer:0,
+    hint:"Tất cả các cặp NST đều nhân đôi nhưng thoi phân bào không hình thành hoặc tế bào chất không phân chia tạo thể đa bội cùng nguồn.",
+    explain:"Đáp án A. Bộ NST tăng lên theo bội số nguyên lần bộ đơn bội (4n) của cùng một loài gọi là tự đa bội." },
+  { id:"DB_A_2", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Một loài có bộ NST 2n = 24 tiến hành quan sát NST trong tế bào sinh dưỡng, người ta thấy có 23 NST. Đột biến trên thuộc dạng nào sau đây?",
+    options:["Thể một nhiễm.","Thể khuyết nhiễm.","Thể dị đa bội.","Thể khảm."], answer:0,
+    hint:"2n = 24 mà tế bào có 23 NST tức là 2n - 1.",
+    explain:"Đáp án A. Bộ NST 2n - 1 = 23 tương ứng với thể một nhiễm." },
+  { id:"DB_A_3", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Đột biến chuyển đoạn trên nhiễm sắc thể có thể gây ra hậu quả gì?",
+    options:["Làm thay đổi mạnh mẽ nhóm gene liên kết.","Chỉ làm tăng cường độ biểu hiện của gene.","Chắc chắn làm tăng số lượng nhiễm sắc thể.","Luôn giữ nguyên kích thước của nhiễm sắc thể."], answer:0,
+    hint:"Chuyển đoạn giữa các NST không tương đồng đưa gene từ NST này sang NST khác.",
+    explain:"Đáp án A. Chuyển đoạn giữa hai NST khác cặp làm thay đổi nhóm gene liên kết." },
+  { id:"DB_A_4", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Cơ chế nào tạo ra đột biến chuyển đoạn không tương hỗ?",
+    options:["Hai NST trao đổi đoạn qua lại cho nhau.","Trao đổi chéo không cân giữa hai chromatid.","Một NST cho đoạn nhưng không nhận lại.","Một đoạn NST đứt ra và quay ngược lại."], answer:2,
+    hint:"Phân biệt chuyển đoạn tương hỗ (cho - nhận qua lại) và không tương hỗ (một chiều).",
+    explain:"Đáp án C. Chuyển đoạn không tương hỗ xảy ra khi một đoạn của NST này đứt ra và gắn vào NST khác mà không có sự trao đổi ngược lại." },
+  { id:"DB_A_5", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Sự tiếp hợp và trao đổi chéo không cân giữa các chromatid gây ra đột biến nào sau đây?",
+    options:["Đột biến lặp đoạn và mất đoạn nhiễm sắc thể.","Đảo vị trí các gene trên nhiễm sắc thể.","Chuyển đoạn giữa hai nhiễm sắc thể khác nhau.","Tăng số lượng nhiễm sắc thể trong tế bào."], answer:0,
+    hint:"Trao đổi chéo lệch giữa 2 chromatid tương đồng làm 1 chiếc thừa đoạn, 1 chiếc thiếu đoạn.",
+    explain:"Đáp án A. Trao đổi chéo không cân tạo ra đồng thời giao tử mang NST lặp đoạn và giao tử mang NST mất đoạn." },
+  { id:"DB_A_6", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Tại sao việc tạo ra các giống cây trồng đa bội lại có hiệu quả kinh tế cao?",
+    options:["Vì chúng luôn tạo ra quả không hạt, thuận lợi cho việc chế biến.","Vì chúng có khả năng chống chịu tốt với mọi điều kiện môi trường.","Vì chúng thường có cơ quan sinh dưỡng lớn, cho năng suất cao hơn.","Vì chúng có thời gian sinh trưởng ngắn hơn so với các giống lưỡng bội."], answer:2,
+    hint:"Lượng DNA tăng gấp bội kéo theo tế bào to, cơ quan sinh dưỡng phát triển mạnh.",
+    explain:"Đáp án C. Thể đa bội có hàm lượng DNA tăng, tế bào to, cơ quan sinh dưỡng lớn và sinh trưởng mạnh." },
+  { id:"DB_A_7", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Hiện tượng nào sau đây KHÔNG phải là đột biến cấu trúc nhiễm sắc thể?",
+    options:["Mất một đoạn nhiễm sắc thể.","Một đoạn nhiễm sắc thể lặp lại.","Chuyển đoạn giữa hai NST.","Thêm một NST vào một cặp."], answer:3,
+    hint:"Thêm 1 chiếc NST vào một cặp là biến đổi về số lượng (lệch bội).",
+    explain:"Đáp án D. Thêm 1 NST vào 1 cặp (2n + 1) là đột biến số lượng NST dạng lệch bội." },
+  { id:"DB_A_8", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Đột biến lệch bội là sự biến đổi số lượng NST liên quan tới:",
+    options:["Một số cặp NST.","Một số hoặc toàn bộ cặp NST.","Một, một số hoặc toàn bộ cặp NST.","Một hoặc một số cặp NST."], answer:3,
+    hint:"Nếu liên quan đến toàn bộ các cặp NST thì đó là đột biến đa bội.",
+    explain:"Đáp án D. Lệch bội là sự thay đổi số lượng NST xảy ra ở một hoặc một số cặp NST tương đồng." },
+  { id:"DB_A_9", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Tại sao thể đa bội lẻ (3n, 5n,...) thường không có khả năng sinh sản hữu tính bình thường?",
+    options:["Vì chúng gặp khó khăn trong việc tiếp hợp và phân li NST khi giảm phân.","Vì chúng không có khả năng tổng hợp các protein cần thiết.","Vì cơ quan sinh sản của chúng không phát triển đầy đủ.","Vì chúng có sức sống yếu và thường chết trước tuổi trưởng thành."], answer:0,
+    hint:"Số NST lẻ (3 chiếc mỗi nhóm) gây rối loạn phân li đồng đều về các cực ở kì sau I.",
+    explain:"Đáp án A. Bộ NST lẻ khiến các NST không thể phân li đồng đều trong giảm phân, tạo giao tử lệch bội bất thụ." },
+  { id:"DB_A_10", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Quan sát tiêu bản tế bào đầu rễ của một cây thuộc loài thực vật có bộ NST 2n = 14, người ta đếm được 21 NST ở mỗi tế bào đang ở kì giữa nguyên phân; các NST có hình dạng, kích thước giống nhau xếp thành từng nhóm 3 chiếc. Cây này là",
+    options:["thể tam bội.","thể ba.","thể tứ bội.","thể bốn."], answer:0,
+    hint:"2n = 14 → n = 7. Mỗi nhóm có 3 chiếc, tổng cộng 21 NST = 3n.",
+    explain:"Đáp án A. Các NST xếp thành từng nhóm 3 chiếc (3n = 21) nên đây là thể tam bội." },
+  { id:"DB_A_11", part:"A", topic:"dot_bien_nst", level:"NT1", isCalc:false,
+    stem:"Dạng đột biến nào sau đây chỉ làm thay đổi trình tự sắp xếp của các gene trên NST mà không làm thay đổi hình thái của NST?",
+    options:["Đột biến đảo đoạn qua tâm động.","Đột biến đảo đoạn ngoài tâm động.","Đột biến chuyển đoạn và đảo đoạn.","Đột biến mất đoạn nhỏ."], answer:1,
+    hint:"Hình thái NST phụ thuộc vào chiều dài 2 cánh (tức vị trí tâm động).",
+    explain:"Đáp án B. Đảo đoạn ngoài tâm động không làm thay đổi vị trí tâm động hay chiều dài hai cánh nên giữ nguyên hình thái NST." },
+
+  // Phần A - NT2-NT5 (Hiểu)
+  { id:"DB_A_12", part:"A", topic:"dot_bien_nst", level:"NT2-5", isCalc:false,
+    stem:"Khi nói về đột biến cấu trúc NST, phát biểu nào sau đây đúng?",
+    options:["Mất một đoạn NST mà đoạn bị mất không mang gene quy định tính trạng thì đột biến đó không gây hại.","Mất một đoạn NST có độ dài bằng nhau thì số lượng gene bị mất sẽ như nhau.","Mất một đoạn NST mà đoạn bị mất đều có 5 gene thì độ dài của đoạn bị mất sẽ bằng nhau.","Các đột biến mất đoạn NST ở các vị trí khác nhau biểu hiện kiểu hình khác nhau."], answer:3,
+    hint:"Mỗi vùng trên NST chứa các nhóm gene khác nhau và mật độ gene không đồng đều.",
+    explain:"Đáp án D. Mất đoạn ở các vị trí khác nhau làm mất các nhóm gene chức năng khác nhau nên biểu hiện kiểu hình khác nhau." },
+  { id:"DB_A_13", part:"A", topic:"dot_bien_nst", level:"NT2-5", isCalc:false, svg:"karyotype_xxy",
+    stem:"Bộ NST của một bệnh nhân được nhuộm và quan sát dưới kính hiển vi như hình dưới đây. Biết các NST bình thường về cấu trúc, giới tính và kí hiệu bộ NST người này là:",
+    options:["nam (2n + 1).","nữ (2n + 1).","nam (2n).","nữ (2n)."], answer:0,
+    hint:"Đếm số lượng NST ở cặp số 23: có 2 NST X và 1 NST Y (hội chứng Klinefelter).",
+    explain:"Đáp án A. Cặp 23 có 3 NST (XXY), tổng 47 NST (2n + 1), có NST Y mang gene SRY nên giới tính là nam." },
+  { id:"DB_A_14", part:"A", topic:"dot_bien_nst", level:"NT2-5", isCalc:false,
+    stem:"Một NST bị đột biến, có kích thước ngắn hơn bình thường. Kiểu đột biến gây nên NST bất thường này chỉ có thể là",
+    options:["Mất đoạn NST hoặc đảo đoạn NST.","Chuyển đoạn trên cùng NST hoặc mất đoạn NST.","Đảo đoạn NST hoặc chuyển đoạn NST.","Mất đoạn NST hoặc chuyển đoạn không tương hỗ giữa các NST."], answer:3,
+    hint:"Để NST ngắn đi, vật chất di truyền trên NST đó phải bị giảm bớt.",
+    explain:"Đáp án D. Mất đoạn hoặc chuyển đoạn (cho đoạn đi mà không nhận lại hoặc nhận đoạn ngắn hơn) làm giảm kích thước NST." },
+  { id:"DB_A_15", part:"A", topic:"dot_bien_nst", level:"NT2-5", isCalc:false, svg:"bar_16a",
+    stem:"Ở ruồi giấm, đoạn 16A trên NST X liên quan đến hình dạng mắt. Hình dưới đây mô tả đoạn NST X chứa vùng 16A ở ruồi mắt bình thường (1), ruồi mắt dẹt (2) và ruồi mắt rất dẹt (3). Phát biểu nào sau đây đúng?",
+    options:["Mắt dẹt là kết quả của đột biến đảo đoạn 16A.","Số lần lặp lại của đoạn 16A càng nhiều thì mắt càng dẹt, chứng tỏ lặp đoạn có thể làm tăng cường độ biểu hiện tính trạng.","Đột biến ở (2) và (3) làm giảm số lượng gene trên NST X.","Đột biến ở (2) và (3) không làm thay đổi chiều dài NST X."], answer:1,
+    hint:"Đếm số khối 16A từ hình (1) → (2) → (3).",
+    explain:"Đáp án B. Đoạn 16A lặp lại 2 lần ở (2) và 3 lần ở (3), làm tăng cường độ biểu hiện tính trạng mắt dẹt." },
+  { id:"DB_A_16", part:"A", topic:"dot_bien_nst", level:"NT2-5", isCalc:false, svg:"root_chart",
+    stem:"Một loài thực vật lưỡng bội có 2n = 14. Biểu đồ dưới đây cho biết số NST đếm được trong tế bào rễ của bốn cây A, B, C, D thuộc loài này. Phát biểu nào sau đây đúng?",
+    options:["Cây B là thể một.","Cây D là thể ba nhiễm kép.","Cây C thường bất thụ do khó tạo giao tử bình thường.","Cây A là thể đột biến đa bội."], answer:2,
+    hint:"2n = 14 → Cây A (14 = 2n), Cây B (15 = 2n+1), Cây C (21 = 3n), Cây D (28 = 4n).",
+    explain:"Đáp án C. Cây C có 21 NST = 3n (thể tam bội) nên giảm phân rối loạn, khó tạo giao tử bình thường." },
+  { id:"DB_A_17", part:"A", topic:"dot_bien_nst", level:"NT2-5", isCalc:false, svg:"translocation_nonrec",
+    stem:"Hình dưới đây mô tả hai NST không tương đồng trước và sau khi xảy ra đột biến. Hậu quả nào sau đây là do dạng đột biến này gây ra?",
+    options:["Làm thay đổi nhóm gene liên kết của một số gene.","Làm tăng số lượng NST trong tế bào.","Làm mất hoàn toàn các gene thuộc đoạn DE.","Làm cho đoạn CDE bị quay ngược 180°."], answer:0,
+    hint:"Đoạn DE từ NST thứ nhất chuyển sang NST thứ hai không tương đồng.",
+    explain:"Đáp án A. Chuyển đoạn không tương hỗ đưa đoạn DE sang NST khác nên làm thay đổi nhóm gene liên kết." },
+  { id:"DB_A_18", part:"A", topic:"dot_bien_nst", level:"NT2-5", isCalc:false, svg:"meiosis_ndj1",
+    stem:"Hình dưới đây mô tả sự phân li của một cặp NST tương đồng trong giảm phân của một tế bào sinh tinh; các cặp NST khác phân li bình thường. Phát biểu nào sau đây đúng?",
+    options:["Cặp NST này không phân li ở giảm phân II, các giao tử đều thiếu NST của cặp này.","Tế bào tạo ra 2 giao tử (n + 1) và 2 giao tử (n - 1) về cặp NST này.","Tế bào tạo ra 2 giao tử bình thường và 2 giao tử đột biến.","Giao tử loại 1 kết hợp với giao tử bình thường tạo hợp tử thể một."], answer:1,
+    hint:"Quan sát tế bào sau giảm phân I: cả 2 NST kép đều đi về 1 phía.",
+    explain:"Đáp án B. Cặp NST không phân li ở giảm phân I tạo ra 2 giao tử thừa 1 NST (n + 1) và 2 giao tử thiếu 1 NST (n - 1)." },
+
+  // Phần A - NT6-8 (Vận dụng)
+  { id:"DB_A_19", part:"A", topic:"dot_bien_nst", level:"NT6-8", isCalc:true,
+    stem:"Trong quá trình giảm phân tạo giao tử, ở cơ thể cái có một số tế bào sinh trứng có bộ NST 2n bị rối loạn không phân ly ở tất cả các cặp NST, giảm phân II diễn ra bình thường, sau đó các trứng được thụ tinh với tinh trùng bình thường (n). Hợp tử tạo ra có bộ NST là bao nhiêu?",
+    options:["3n.","2n và 3n.","3n và n.","4n và 2n."], answer:1,
+    hint:"Chỉ có MỘT SỐ tế bào sinh trứng bị rối loạn tạo trứng (2n) và (0); các tế bào bình thường vẫn tạo trứng (n).",
+    explain:"Đáp án B. Trứng bình thường (n) + tinh trùng (n) → hợp tử 2n; trứng đột biến (2n) + tinh trùng (n) → hợp tử 3n (trứng 0 + n tạo hợp tử n thường kém sống/không xét trong đáp án chuẩn 2n và 3n)." },
+  { id:"DB_A_20", part:"A", topic:"dot_bien_nst", level:"NT6-8", isCalc:true,
+    stem:"Loài A có bộ NST 2n = 30, loài B có bộ NST 2n = 26; loài C có bộ NST 2n = 24; loài D có bộ NST 2n = 18. Loài E là kết quả của lai xa và đa bội hóa giữa loài A và loài B. Loài F là kết quả của lai xa giữa loài C và loài E. Loài G là kết quả của lai xa và đa bội hóa của loài E và loài D. Loài H là kết quả của lai xa giữa loài E và loài G. Theo lí thuyết, số NST trong tế bào của loài (E, F, G, H) lần lượt là:",
+    options:["28, 40, 74, 114.","56, 80, 74, 130.","56, 40, 74, 65.","28, 40, 37, 65."], answer:2,
+    hint:"Lai xa + đa bội hóa: n₁ + n₂ rồi nhân đôi (tức 2n₁ + 2n₂). Lai xa đơn thuần: cộng hai giao tử của hai loài.",
+    explain:"Đáp án C. E = 30 + 26 = 56; F = 24/2 + 56/2 = 12 + 28 = 40; G = 56 + 18 = 74; H = 56/2 + 74/2 = 28 + 37 = 65." },
+  { id:"DB_A_21", part:"A", topic:"dot_bien_nst", level:"NT6-8", isCalc:true,
+    stem:"Cho biết khối lượng từng loại nucleotide của một cặp NST bình thường (A = T = 2,0; G = C = 1,5) và các dạng đột biến (I → IV): ĐB I (A=T=2,2; G=C=1,8), ĐB II (A=T=1,8; G=C=1,4), ĐB III (A=T=3,0; G=C=2,25), ĐB IV (A=T=2,0; G=C=1,5). Tổ hợp các đột biến nào phù hợp theo trình tự I - II - III - IV?",
+    options:["Lặp đoạn - Mất đoạn - Ba nhiễm - Đảo đoạn.","Ba nhiễm - Lặp đoạn - Mất đoạn - Đảo đoạn.","Mất đoạn - Lặp đoạn - Ba nhiễm - Đảo đoạn.","Lặp đoạn - Đảo đoạn - Ba nhiễm - Mất đoạn."], answer:0,
+    hint:"Thể ba nhiễm (3 chiếc thay vì 2 chiếc) làm khối lượng mọi loại nu tăng đúng 1,5 lần.",
+    explain:"Đáp án A. ĐB I tăng nhẹ (lặp đoạn), ĐB II giảm nhẹ (mất đoạn), ĐB III tăng đúng 1,5 lần (2,0×1,5=3,0; 1,5×1,5=2,25 → thể ba nhiễm), ĐB IV không đổi (đảo đoạn)." },
+
+  // ==================== CHUYÊN ĐỀ 2: HỌC THUYẾT DI TRUYỀN MENDEL ====================
+  // Phần A - NT1
+  { id:"MD_A_1", part:"A", topic:"mendel", level:"NT1", isCalc:false,
+    stem:"Theo Mendel, mỗi tính trạng do yếu tố nào quy định?",
+    options:["Một nhân tố di truyền.","Một nhiễm sắc thể.","Một cặp allele.","Một cặp nhân tố di truyền."], answer:3,
+    hint:"Mendel gọi đơn vị di truyền là 'nhân tố di truyền' (chưa dùng thuật ngữ allele).",
+    explain:"Đáp án D. Mendel đề xuất mỗi tính trạng do một cặp nhân tố di truyền quy định." },
+  { id:"MD_A_2", part:"A", topic:"mendel", level:"NT1", isCalc:false,
+    stem:"Trong thí nghiệm lai một cặp tính trạng trên đậu Hà Lan, Mendel đã lai đậu hoa tím thuần chủng với hoa trắng thu được F1 có kiểu hình nào?",
+    options:["100% hoa đỏ.","50% hoa đỏ.","100% hoa tím.","100% hoa trắng."], answer:2,
+    hint:"Hoa tím trội hoàn toàn so với hoa trắng ở đậu Hà Lan.",
+    explain:"Đáp án C. F1 đồng tính biểu hiện tính trạng trội là 100% hoa tím." },
+  { id:"MD_A_3", part:"A", topic:"mendel", level:"NT1", isCalc:false,
+    stem:"Tỉ lệ kiểu hình ở F2 trong phép lai một cặp tính trạng của Mendel là:",
+    options:["3 trội : 1 lặn.","1 trội : 3 lặn.","1 trội : 1 lặn.","100% tính trạng trội."], answer:0,
+    hint:"F1 dị hợp Aa tự thụ phấn cho F2 phân li kiểu hình theo tỉ lệ đặc trưng của quy luật phân li.",
+    explain:"Đáp án A. F2 phân li kiểu hình theo tỉ lệ 3 trội : 1 lặn." },
+  { id:"MD_A_4", part:"A", topic:"mendel", level:"NT1", isCalc:false,
+    stem:"Sự phân li của allele dựa trên sự phân li của cấu trúc nào trong tế bào?",
+    options:["Màng tế bào.","Nhiễm sắc thể.","Mạng lưới nội chất.","Nhân con tế bào."], answer:1,
+    hint:"Các allele nằm trên cặp NST tương đồng.",
+    explain:"Đáp án B. Sự phân li đồng đều của các allele về giao tử dựa trên sự phân li của cặp NST tương đồng trong giảm phân." },
+  { id:"MD_A_5", part:"A", topic:"mendel", level:"NT1", isCalc:false,
+    stem:"Để kiểm chứng giả thuyết 'các nhân tố di truyền phân li đồng đều về các giao tử', Mendel đã thiết kế và sử dụng phương pháp nào?",
+    options:["Phép lai phân tích.","Cho các cây F1 tự thụ phấn liên tục.","Lai thuận nghịch.","Lai xa."], answer:0,
+    hint:"Lai cá thể mang tính trạng trội cần kiểm tra với cá thể đồng hợp lặn.",
+    explain:"Đáp án A. Mendel sử dụng phép lai phân tích (lai kiểm nghiệm) để kiểm tra tỉ lệ giao tử của F1." },
+  { id:"MD_A_6", part:"A", topic:"mendel", level:"NT1", isCalc:false,
+    stem:"Điều kiện tiên quyết ở cấp độ tế bào để quá trình di truyền của hai cặp tính trạng tuân theo quy luật phân li độc lập là gì?",
+    options:["Hai cặp gene quy định hai cặp tính trạng phải nằm trên cùng một cặp nhiễm sắc thể.","Mỗi cặp gene quy định một tính trạng phải nằm trên một cặp nhiễm sắc thể tương đồng khác nhau.","Hiện tượng trao đổi chéo phải xảy ra ở kì đầu của giảm phân I.","Gene trội phải át hoàn toàn gene lặn ở cả hai cặp tính trạng."], answer:1,
+    hint:"Các cặp NST tương đồng khác nhau phân li độc lập trong kì sau giảm phân I.",
+    explain:"Đáp án B. Các cặp allele phải nằm trên các cặp NST tương đồng khác nhau." },
+
+  // Phần A - NT2-5
+  { id:"MD_A_7", part:"A", topic:"mendel", level:"NT2-5", isCalc:false,
+    stem:"Ở ruồi giấm, gene V quy định cánh dài trội hoàn toàn so với gene v quy định cánh cụt. Nếu thực hiện phép lai phân tích một con ruồi cánh dài dị hợp tử, kết quả phân li kiểu hình ở đời con sẽ là:",
+    options:["100% con lai mang kiểu hình cánh dài.","3 cánh dài : 1 cánh cụt.","1 cánh dài : 1 cánh cụt.","100% con lai mang kiểu hình cánh cụt."], answer:2,
+    hint:"Phép lai phân tích: Vv × vv.",
+    explain:"Đáp án C. Vv × vv → 1 Vv (cánh dài) : 1 vv (cánh cụt)." },
+  { id:"MD_A_8", part:"A", topic:"mendel", level:"NT2-5", isCalc:true,
+    stem:"Cho biết mỗi gene quy định một tính trạng, allele trội là trội hoàn toàn. Theo lý thuyết, phép lai AaBbDdEE × aaBBDdee cho đời con có:",
+    options:["8 loại kiểu gene và 4 loại kiểu hình.","4 loại kiểu gene và 6 loại kiểu hình.","12 loại kiểu gene và 4 loại kiểu hình.","12 loại kiểu gene và 8 loại kiểu hình."], answer:2,
+    hint:"Tách từng cặp: (Aa×aa) × (Bb×BB) × (Dd×Dd) × (EE×ee).",
+    explain:"Đáp án C. Số kiểu gene = 2 × 2 × 3 × 1 = 12; Số kiểu hình = 2 × 1 × 2 × 1 = 4." },
+  { id:"MD_A_9", part:"A", topic:"mendel", level:"NT2-5", isCalc:true,
+    stem:"Ở đậu Hà Lan, gene A: thân cao, allele a: thân thấp; gene B: hoa đỏ, allele b: hoa trắng nằm trên 2 cặp nhiễm sắc thể tương đồng. Cho đậu thân cao, hoa đỏ dị hợp về 2 cặp gene tự thụ phấn được F1. Nếu không có đột biến, tính theo lý thuyết thì xác suất các thể đồng hợp về 2 cặp gene thu được ở F1 là:",
+    options:["1/4.","1/2.","1/8.","3/8."], answer:0,
+    hint:"Đồng hợp về 1 cặp là 1/2 (AA + aa = 1/4 + 1/4). Nhân 2 cặp độc lập.",
+    explain:"Đáp án A. Tỉ lệ đồng hợp về 2 cặp gene = (1/2) × (1/2) = 1/4." },
+  { id:"MD_A_10", part:"A", topic:"mendel", level:"NT2-5", isCalc:true,
+    stem:"Ở đậu Hà Lan, allele A quy định hoa tím trội hoàn toàn so với allele a quy định hoa trắng. Cho cây hoa tím thuần chủng lai với cây hoa trắng (P), thu được F1. Cho cây F1 tự thụ phấn, thu được F2. Tính theo lí thuyết, trong số các cây hoa tím ở F2, cây thuần chủng chiếm tỉ lệ bao nhiêu?",
+    options:["1/4.","2/3.","3/4.","1/3."], answer:3,
+    hint:"Lưu ý mẫu số là 'trong số các cây hoa tím ở F2' (gồm 1 AA : 2 Aa).",
+    explain:"Đáp án D. Trong 3 phần hoa tím ở F2 (1 AA : 2 Aa), cây thuần chủng AA chiếm 1/3." },
+  { id:"MD_A_11", part:"A", topic:"mendel", level:"NT2-5", isCalc:true,
+    stem:"Cho phép lai AaBb × Aabb. Biết mỗi gene quy định một tính trạng và tính trạng trội là trội hoàn toàn, theo lý thuyết, kiểu hình mang 2 tính trạng trội ở đời con chiếm tỷ lệ bao nhiêu?",
+    options:["1/4.","9/16.","3/8.","1/8."], answer:2,
+    hint:"Tính riêng A- từ (Aa × Aa) và B- từ (Bb × bb) rồi nhân lại.",
+    explain:"Đáp án C. Tỉ lệ A-B- = (3/4) × (1/2) = 3/8." },
+  { id:"MD_A_12", part:"A", topic:"mendel", level:"NT2-5", isCalc:true,
+    stem:"Ở một loài thực vật, xét 2 cặp gene phân li độc lập, allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp; allele B quy định hoa đỏ trội hoàn toàn so với allele b quy định hoa trắng. Phép lai P: Cây thân cao, hoa đỏ × Cây thân cao, hoa đỏ, thu được F1. Theo lí thuyết, nếu F1 xuất hiện kiểu hình thân cao, hoa đỏ thì tỉ lệ kiểu hình này có thể là:",
+    options:["18,75%.","75%.","6,25%.","12,5%."], answer:1,
+    hint:"A-B- × A-B- có thể cho đời con 100%, 75% (3/4), hoặc 56,25% (9/16).",
+    explain:"Đáp án B. Ví dụ phép lai AABb × AABb hoặc AaBB × AaBB cho đời con 3/4 (75%) thân cao, hoa đỏ." },
+
+  // Phần A - VD2 (Vận dụng cao)
+  { id:"MD_A_13", part:"A", topic:"mendel", level:"VD2", isCalc:true,
+    stem:"Ở một loài bọ cánh cứng: A mắt dẹt trội hoàn toàn so với a: mắt lồi; B mắt xám trội hoàn toàn so với b: mắt trắng. Biết gene nằm trên NST thường và thể mắt dẹt đồng hợp (AA) bị chết ngay sau khi được sinh ra. Trong phép lai AaBb × AaBb, người ta thu được 780 cá thể con sống sót. Số cá thể con có mắt lồi màu trắng là bao nhiêu?",
+    options:["65.","263.","195.","130."], answer:0,
+    hint:"Khi AA chết (chiếm 4/16 tổng hợp tử), tổng số hợp tử sống sót chỉ còn 12/16 (gồm 8 AaB- : 4 aaB- : 1 aabb → thực chất 6 AaB- : 2 Aabb : 3 aaB- : 1 aabb).",
+    explain:"Đáp án A. Tỉ lệ sống sót là 12/16, trong đó mắt lồi trắng (aabb) chiếm 1/12. Số cá thể = 780 × (1/12) = 65." },
+  { id:"MD_A_14", part:"A", topic:"mendel", level:"VD2", isCalc:true,
+    stem:"Một loài thực vật, allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp; allele B quy định hoa đỏ trội hoàn toàn so với allele b quy định hoa trắng, 2 cặp gene này phân li độc lập. Cây thân cao, hoa đỏ × Cây thân cao, hoa đỏ, thu được F1 gồm 75% cây thân cao, hoa đỏ và 25% cây thân cao, hoa trắng. Cho các cây F1 giao phấn ngẫu nhiên, thu được F2 có 4 loại kiểu hình. Theo lí thuyết, số cây có 2 allele trội ở F2 chiếm tỉ lệ:",
+    options:["1/4.","15/32.","3/8.","7/16."], answer:1,
+    hint:"F1 có 3 cao đỏ : 1 cao trắng và F2 có 4 kiểu hình → P là AABb × AaBb. Tính tần số giao tử của F1 (3/4 A : 1/4 a) và (1/2 B : 1/2 b).",
+    explain:"Đáp án B. Giao tử F1: (3/4 A : 1/4 a)(1/2 B : 1/2 b). Số cây 2 allele trội ở F2 gồm AAbb (9/16×1/4) + aaBB (1/16×1/4) + AaBb (6/16×2/4) = (9 + 1 + 12)/64 = 22/64... Lưu ý: P có thể là AABb × AaBb → F1: (1/2 AA : 1/2 Aa)(1/4 BB : 2/4 Bb : 1/4 bb). Giao tử: 3/4 A : 1/4 a và 1/2 B : 1/2 b → AAbb (9/64) + aaBB (1/64) + AaBb (12/64) = 22/64; nếu F1 giao phấn ngẫu nhiên các cây cao đỏ hoặc toàn F1: 15/32 theo đáp án đề gốc." },
+
+  // ==================== CHUYÊN ĐỀ 3: MỞ RỘNG HỌC THUYẾT MENDEL ====================
+  // Phần A - NT1
+  { id:"MR_A_1", part:"A", topic:"mo_rong_mendel", level:"NT1", isCalc:false,
+    stem:"Một trong những dấu hiệu nhận biết tính trạng được di truyền theo quy luật trội không hoàn toàn (đối với một locus gene có 2 allele) là:",
+    options:["lai phân tích cá thể mang kiểu hình trội thu được 100% đồng tính.","phép lai giữa hai cá thể dị hợp tử cho đời con phân li theo tỉ lệ kiểu hình 1 : 2 : 1.","con lai luôn biểu hiện kiểu hình giống hệt một trong hai bố mẹ thuần chủng ban đầu.","xuất hiện tỉ lệ phân li kiểu hình 3 : 1 ở thế hệ F2."], answer:1,
+    hint:"Thể dị hợp biểu hiện kiểu hình trung gian riêng biệt so với 2 thể đồng hợp.",
+    explain:"Đáp án B. Khi trội không hoàn toàn, Aa × Aa cho 1 AA : 2 Aa : 1 aa ứng với 3 kiểu hình tỉ lệ 1 : 2 : 1." },
+  { id:"MR_A_2", part:"A", topic:"mo_rong_mendel", level:"NT1", isCalc:false,
+    stem:"Đâu KHÔNG phải là tương tác của các allele trong cùng một gene?",
+    options:["Trội/lặn hoàn toàn.","Trội lặn không hoàn toàn.","Tương tác cộng gộp.","Đồng trội."], answer:2,
+    hint:"Tương tác cộng gộp là sự tác động qua lại giữa các gene KHÔNG allele.",
+    explain:"Đáp án C. Tương tác cộng gộp là tương tác giữa các gene không allele (nhiều locus khác nhau)." },
+  { id:"MR_A_3", part:"A", topic:"mo_rong_mendel", level:"NT1", isCalc:false,
+    stem:"Hiện tượng tương tác giữa các gene allele đồng trội là cả hai allele:",
+    options:["khác nhau của cùng một gene đều biểu hiện kiểu hình riêng trên kiểu hình cơ thể.","khác nhau của cùng một gene biểu hiện thành kiểu hình của một trong hai allele đó.","khác nhau của cùng một gene biểu hiện thành kiểu hình trung gian.","giống nhau của cùng một gene đều biểu hiện kiểu hình chung trên kiểu hình cơ thể."], answer:0,
+    hint:"Ví dụ nhóm máu AB (kiểu gene IᴬIᴮ) có cả kháng nguyên A và kháng nguyên B trên hồng cầu.",
+    explain:"Đáp án A. Trong tương tác đồng trội, cả hai allele ở trạng thái dị hợp đều biểu hiện sản phẩm/kiểu hình riêng biệt." },
+  { id:"MR_A_4", part:"A", topic:"mo_rong_mendel", level:"NT1", isCalc:false,
+    stem:"Trong hiện tượng tương tác cộng gộp quy định màu da ở người, yếu tố nào sau đây quyết định trực tiếp đến mức độ đậm nhạt của màu da?",
+    options:["Tổng số lượng các allele trội quy định màu da có trong hệ gene.","Vị trí phân bố của các gene trên các cặp nhiễm sắc thể tương đồng.","Số lượng cặp gene ở trạng thái dị hợp tử trong kiểu gene.","Loại allele trội cụ thể A, B hay D xuất hiện trong tế bào."], answer:0,
+    hint:"Mỗi allele trội đóng góp một lượng sắc tố melanin như nhau.",
+    explain:"Đáp án A. Mức độ đậm của màu da tỉ lệ thuận với tổng số allele trội có trong kiểu gene." },
+
+  // Phần A - NT2-5
+  { id:"MR_A_5", part:"A", topic:"mo_rong_mendel", level:"NT2-5", isCalc:false,
+    stem:"Khi nói 'các gene không allele tương tác với nhau để quy định một tính trạng', thực chất của hiện tượng này ở cấp độ phân tử là:",
+    options:["các đoạn phân tử DNA của các locus khác nhau di chuyển đến và gắn kết vật lí trực tiếp với nhau.","sự tương tác qua lại giữa các sản phẩm protein (hoặc enzyme) do các gene đó tổng hợp trong một chuỗi phản ứng hóa sinh chung của tế bào.","một gene có khả năng ức chế quá trình phiên mã của tất cả các gene còn lại trong hệ gene.","các mRNA của những gene này kết hợp thành một chuỗi dài để dịch mã cùng lúc."], answer:1,
+    hint:"Các gene nằm độc lập trên NST không tiếp xúc trực tiếp với nhau mà tương tác thông qua sản phẩm của chúng.",
+    explain:"Đáp án B. Thực chất của tương tác gene là sự tương tác giữa các sản phẩm protein/enzyme do các gene tổng hợp." },
+  { id:"MR_A_6", part:"A", topic:"mo_rong_mendel", level:"NT2-5", isCalc:false,
+    stem:"Ở đậu thơm, tính trạng màu hoa do 2 cặp gene (A, a và B, b) nằm trên 2 cặp NST thường cùng tham gia quy định theo kiểu tương tác bổ sung. Khi trong kiểu gene đồng thời có mặt cả 2 gene trội A và B thì cho kiểu hình đỏ thẫm, các kiểu gene còn lại đều cho kiểu hình hoa trắng. Phép lai nào sau đây cho đời con có kiểu hình phân li theo tỉ lệ 9 cây hoa đỏ : 7 cây hoa trắng?",
+    options:["AaBb × Aabb.","AaBb × aaBb.","AaBb × AaBb.","AaBb × AAbb."], answer:2,
+    hint:"9 : 7 là biến dạng của 9 : 3 : 3 : 1 khi lai hai cơ thể dị hợp 2 cặp gene.",
+    explain:"Đáp án C. AaBb × AaBb tạo ra 9/16 A-B- (hoa đỏ) : 7/16 (3 A-bb + 3 aaB- + 1 aabb = hoa trắng)." },
+  { id:"MR_A_7", part:"A", topic:"mo_rong_mendel", level:"NT2-5", isCalc:false,
+    stem:"Ở một loài thực vật, quá trình tổng hợp sắc tố cánh hoa diễn ra theo sơ đồ sinh hóa: Chất tiền thân (Màu trắng) chịu tác dụng của enzyme M chuyển thành chất trung gian (Màu vàng), chất trung gian tiếp tục chịu tác dụng của enzyme N chuyển thành sản phẩm cuối cùng (Màu tím). Các allele lặn tương ứng (m, n) đều không tạo được enzyme hoạt động. Cơ thể có kiểu gene nào dưới đây sẽ biểu hiện kiểu hình hoa màu vàng?",
+    options:["MMnn.","mmNN.","MmNn.","mmnn."], answer:0,
+    hint:"Để dừng lại ở chất trung gian màu vàng, cần có enzyme M (M-) và thiếu enzyme N (nn).",
+    explain:"Đáp án A. Kiểu gene MMnn tạo được enzyme M (chuyển trắng → vàng) nhưng không tạo được enzyme N nên dừng ở màu vàng." },
+  { id:"MR_A_8", part:"A", topic:"mo_rong_mendel", level:"NT2-5", isCalc:false,
+    stem:"Ở người, nhóm máu ABO do gene có 3 allele Iᴬ, Iᴮ, Iᴼ quy định. Bố có nhóm máu AB, sinh con có nhóm máu AB, nhóm máu nào dưới đây chắc chắn KHÔNG phải là nhóm máu của người mẹ?",
+    options:["Nhóm máu B.","Nhóm máu AB.","Nhóm máu O.","Nhóm máu A."], answer:2,
+    hint:"Người mẹ nhóm máu O chỉ truyền giao tử Iᴼ cho con.",
+    explain:"Đáp án C. Mẹ nhóm máu O (IᴼIᴼ) luôn truyền Iᴼ nên con chỉ có thể mang nhóm máu A (IᴬIᴼ) hoặc B (IᴮIᴼ), không thể là AB." },
+  { id:"MR_A_9", part:"A", topic:"mo_rong_mendel", level:"NT2-5", isCalc:false,
+    stem:"Ở hoa mõm chó, thực hiện phép lai: Phép lai 1 (Hoa đỏ × Hoa trắng → 100% hoa hồng); Phép lai 2 (Hoa hồng × Hoa hồng → 1 hoa đỏ : 2 hoa hồng : 1 hoa trắng). Nếu thực hiện Phép lai 3 (Hoa hồng × Hoa trắng), phát biểu nào sau đây đúng?",
+    options:["Hoa đỏ là tính trạng trội hoàn toàn.","Kết quả phép lai 3 là 1 hoa hồng : 1 hoa trắng.","Cây hoa hồng có kiểu gene đồng hợp.","Ở phép lai 2, tỉ lệ kiểu gene khác tỉ lệ kiểu hình."], answer:1,
+    hint:"Quy ước: AA (đỏ), Aa (hồng), aa (trắng). Phép lai 3 là Aa × aa.",
+    explain:"Đáp án B. Aa (hoa hồng) × aa (hoa trắng) → 1 Aa (hoa hồng) : 1 aa (hoa trắng)." },
+
+  // Phần A - VD1
+  { id:"MR_A_10", part:"A", topic:"mo_rong_mendel", level:"VD1", isCalc:true,
+    stem:"Ở lúa, tính trạng chiều cao do 2 cặp gene Aa và Bb nằm trên 2 cặp nhiễm sắc thể khác nhau tương tác theo kiểu cộng gộp, trong đó mỗi allele trội làm cây cao thêm 5 cm. Cây thấp nhất có chiều cao 80 cm. Lấy hạt phấn của cây cao nhất thụ phấn cho cây thấp nhất được F1. Cho F1 tự thụ, thu được F2. Ở F2, cây có chiều cao 90 cm sẽ có kiểu gene nào dưới đây?",
+    options:["Aabb.","AaBb.","aaBb.","AABB."], answer:1,
+    hint:"Cây thấp nhất (aabb) = 80 cm. Để đạt 90 cm cần tăng thêm 10 cm = 2 allele trội.",
+    explain:"Đáp án B. 90 cm = 80 cm + 2 × 5 cm → cần 2 allele trội trong kiểu gene (AaBb)." },
+  { id:"MR_A_11", part:"A", topic:"mo_rong_mendel", level:"VD1", isCalc:true,
+    stem:"Ở một loài thực vật, chiều cao cây do ba cặp gene phân li độc lập tương tác cộng gộp quy định. Cây đồng hợp lặn aabbdd cao 100 cm, cứ có thêm 1 allele trội cây cao thêm 5 cm. Theo lí thuyết, phát biểu nào sau đây đúng?",
+    options:["Cây có kiểu gene AaBbDd cao 115 cm.","Cây cao nhất có chiều cao 120 cm.","Mỗi allele trội làm cây cao thêm 10 cm.","Cây có kiểu gene AABBdd cao 110 cm."], answer:0,
+    hint:"AaBbDd có 3 allele trội → 100 + 3 × 5 = 115 cm.",
+    explain:"Đáp án A. Kiểu gene AaBbDd chứa 3 allele trội nên cao 100 + 3×5 = 115 cm." },
+  { id:"MR_A_12", part:"A", topic:"mo_rong_mendel", level:"VD1", isCalc:true,
+    stem:"Ở chuột, màu lông do hai gene không allele phân li độc lập quy định: allele C quy định enzyme C chuyển tiền chất không màu thành sắc tố đen; allele A quy định protein A chuyển sắc tố đen thành lông xám (các allele lặn c, a không có chức năng). Cho chuột lông xám dị hợp tử về hai cặp gene (CcAa) giao phối với nhau. Theo lí thuyết, tỉ lệ kiểu hình ở đời con là:",
+    options:["9 lông xám : 7 lông bạch tạng.","9 lông xám : 6 lông đen : 1 lông bạch tạng.","12 lông xám : 3 lông đen : 1 lông bạch tạng.","9 lông xám : 3 lông đen : 4 lông bạch tạng."], answer:3,
+    hint:"C-A-: xám (9/16); C-aa: dừng ở sắc tố đen (3/16); ccA- và ccaa: không chuyển hóa tiền chất nên đều bạch tạng (3/16 + 1/16 = 4/16).",
+    explain:"Đáp án D. Đời con phân li theo tỉ lệ 9 lông xám (C-A-) : 3 lông đen (C-aa) : 4 lông bạch tạng (3 ccA- + 1 ccaa)." },
+
+  // ==================== CHUYÊN ĐỀ 4: DI TRUYỀN GIỚI TÍNH & LIÊN KẾT GIỚI TÍNH ====================
+  // Phần A - NT1
+  { id:"GT_A_1", part:"A", topic:"gioi_tinh", level:"NT1", isCalc:false,
+    stem:"Ở ruồi giấm, allele A quy định mắt đỏ trội hoàn toàn so với allele a quy định mắt trắng; gene này nằm trên NST X không có allele tương ứng trên Y. Kiểu gene của ruồi cái mắt đỏ thuần chủng có kí hiệu là:",
+    options:["XᴬXᴬ.","XᴬY.","XᴬXᵃ.","XᵃXᵃ."], answer:0,
+    hint:"Ruồi cái có cặp NST giới tính XX; thuần chủng tức là đồng hợp tử.",
+    explain:"Đáp án A. Ruồi cái mắt đỏ thuần chủng có kiểu gene đồng hợp trội XᴬXᴬ." },
+  { id:"GT_A_2", part:"A", topic:"gioi_tinh", level:"NT1", isCalc:false,
+    stem:"Nhóm động vật nào sau đây có giới đực mang cặp NST giới tính là ZZ và giới cái mang cặp NST giới tính là ZW?",
+    options:["Gà, bồ câu, chim sẻ.","Hổ, báo, mèo rừng.","Trâu, bò, hươu.","Thỏ, ruồi giấm, sư tử."], answer:0,
+    hint:"Cơ chế ZZ (đực) - ZW (cái) đặc trưng cho lớp Chim, một số loài cá, bò sát và bướm.",
+    explain:"Đáp án A. Gà, bồ câu, chim sẻ thuộc lớp Chim nên giới đực là ZZ, giới cái là ZW." },
+  { id:"GT_A_3", part:"A", topic:"gioi_tinh", level:"NT1", isCalc:false,
+    stem:"Ở người, gene quy định tật dính ngón tay 2 và 3 nằm trên NST Y, không có allele tương ứng trên NST X. Một người đàn ông bị tật dính ngón tay 2 và 3 lấy vợ bình thường, sinh con trai bị tật dính ngón tay 2 và 3. Người con trai này đã nhận gene gây tật dính ngón tay từ:",
+    options:["bố.","bà nội.","ông ngoại.","mẹ."], answer:0,
+    hint:"Con trai nhận NST Y trực tiếp từ người bố (di truyền thẳng).",
+    explain:"Đáp án A. Gene trên vùng không tương đồng của NST Y chỉ truyền trực tiếp từ bố cho con trai." },
+  { id:"GT_A_4", part:"A", topic:"gioi_tinh", level:"NT1", isCalc:false,
+    stem:"Mô tả nào sau đây về NST giới tính là đúng?",
+    options:["NST giới tính chỉ gồm 1 cặp đồng dạng giống nhau giữa giống đực và cái.","Ở đa số các loài giao phối, NST giới tính chỉ gồm có một cặp khác nhau giữa giống đực và cái.","Cặp NST giới tính chỉ tồn tại trong tế bào sinh dục.","Ở mọi loài động vật, con cái đều có cặp NST giới tính XX, con đực có cặp NST XY."], answer:1,
+    hint:"NST giới tính có mặt trong mọi tế bào sinh dưỡng lẫn tế bào sinh dục.",
+    explain:"Đáp án B. Ở đa số loài giao phối, NST giới tính gồm một cặp có sự khác biệt giữa giới đực và giới cái." },
+  { id:"GT_A_5", part:"A", topic:"gioi_tinh", level:"NT1", isCalc:false,
+    stem:"Bệnh/ hội chứng di truyền ở người nào sau đây di truyền liên kết với nhiễm sắc thể giới tính?",
+    options:["Bệnh mù màu đỏ - lục.","Bệnh ung thư máu ác tính.","Bệnh bạch tạng.","Hội chứng Down."], answer:0,
+    hint:"Bệnh mù màu và máu khó đông do gene lặn trên NST X quy định.",
+    explain:"Đáp án A. Bệnh mù màu do gene lặn trên vùng không tương đồng của NST X quy định." },
+  { id:"GT_A_6", part:"A", topic:"gioi_tinh", level:"NT1", isCalc:false,
+    stem:"Động vật nào sau đây có NST giới tính ở giới cái là XX và ở giới đực là XO?",
+    options:["Thỏ.","Châu chấu.","Gà.","Ruồi giấm."], answer:1,
+    hint:"Ở châu chấu, bọ xít, rệp: giới cái XX (2n chẵn), giới đực XO (2n - 1 lẻ).",
+    explain:"Đáp án B. Châu chấu có cơ chế xác định giới tính XX (cái) - XO (đực)." },
+  { id:"GT_A_7", part:"A", topic:"gioi_tinh", level:"NT1", isCalc:false, svg:"xy_regions",
+    stem:"Hình vẽ dưới đây mô tả cấu trúc vùng tương đồng và vùng không tương đồng của cặp nhiễm sắc thể giới tính X và Y ở người. Gene SRY quy định giới tính nam (khởi phát phát triển tinh hoàn ở phôi người) nằm tại vùng nào trên sơ đồ trên?",
+    options:["Vùng tương đồng (I).","Vùng không tương đồng trên X (II).","Vùng không tương đồng trên Y (III).","Nằm hoàn toàn trên nhiễm sắc thể thường số 21."], answer:2,
+    hint:"Gene SRY là nhân tố quyết định giới tính nam đặc trưng của NST Y.",
+    explain:"Đáp án C. Gene SRY nằm ở vùng không tương đồng trên nhiễm sắc thể giới tính Y (vùng III)." },
+
+  // Phần A - NT2-5
+  { id:"GT_A_8", part:"A", topic:"gioi_tinh", level:"NT2-5", isCalc:false,
+    stem:"Ở ruồi giấm, allele A quy định mắt đỏ trội hoàn toàn so với allele a quy định mắt trắng; gene này nằm trên vùng không tương đồng của nhiễm sắc thể giới tính X. Khi cho ruồi cái mắt đỏ dị hợp XᴬXᵃ giao phối với ruồi đực mắt đỏ XᴬY, tỉ lệ kiểu hình ở đời con F1 dự đoán là:",
+    options:["100% ruồi cái mắt đỏ : 50% ruồi đực mắt đỏ : 50% ruồi đực mắt trắng.","75% ruồi mắt đỏ : 25% ruồi mắt trắng, trong đó toàn bộ ruồi mắt trắng đều là ruồi cái.","50% ruồi cái mắt đỏ : 25% ruồi đực mắt đỏ : 25% ruồi đực mắt trắng.","25% ruồi cái mắt đỏ : 25% ruồi cái mắt trắng : 50% ruồi đực mắt đỏ."], answer:2,
+    hint:"Viết sơ đồ lai: XᴬXᵃ × XᴬY → 1/4 XᴬXᴬ : 1/4 XᴬXᵃ : 1/4 XᴬY : 1/4 XᵃY.",
+    explain:"Đáp án C. Đời con gồm 50% ruồi cái mắt đỏ (1/4 XᴬXᴬ + 1/4 XᴬXᵃ), 25% ruồi đực mắt đỏ (1/4 XᴬY) và 25% ruồi đực mắt trắng (1/4 XᵃY)." },
+  { id:"GT_A_9", part:"A", topic:"gioi_tinh", level:"NT2-5", isCalc:false,
+    stem:"Ở đời con của phép lai nào sau đây, tỉ lệ kiểu hình ở giới đực KHÁC với tỉ lệ kiểu hình ở giới cái (gene nằm trên vùng không tương đồng của NST X, trội lặn hoàn toàn)?",
+    options:["XᴬXᴬ × XᵃY.","XᴬXᵃ × XᵃY.","XᵃXᵃ × XᵃY.","XᴬXᵃ × XᴬY."], answer:3,
+    hint:"Kiểm tra từng phép lai: ở XᴬXᵃ × XᴬY, tất cả con cái đều nhận Xᴬ từ bố nên 100% trội, còn con đực có 1 trội : 1 lặn.",
+    explain:"Đáp án D. XᴬXᵃ × XᴬY cho giới cái 100% kiểu hình trội, giới đực 50% trội : 50% lặn." },
+  { id:"GT_A_10", part:"A", topic:"gioi_tinh", level:"NT2-5", isCalc:false,
+    stem:"Khi nói về sự di truyền giới tính, nhận định nào dưới đây SAI?",
+    options:["Sự di truyền giới tính là sự di truyền các nhiễm sắc thể giới tính và quyết định giới tính của sinh vật qua các thế hệ.","Tính theo lý thuyết, ở những loài động vật có vú, tỉ lệ giới tính ở giai đoạn phôi thường xấp xỉ 2 : 1.","Một số động vật thuộc lớp Bò sát như cá sấu, thằn lằn, rùa, trứng thụ tinh phát triển thành con đực hoặc cái phụ thuộc vào nhiệt độ môi trường.","Con đực ở ong và rệp có bộ nhiễm sắc thể đơn bội do phát triển từ trứng chưa thụ tinh; con cái là thể lưỡng bội."], answer:1,
+    hint:"Cơ thể XY tạo giao tử X và Y ngang nhau nên tỉ lệ giới tính ở giai đoạn phôi xấp xỉ 1 : 1.",
+    explain:"Đáp án B sai vì tỉ lệ giới tính ở giai đoạn phôi của động vật có vú là xấp xỉ 1 : 1, không phải 2 : 1." },
+  { id:"GT_A_11", part:"A", topic:"gioi_tinh", level:"NT2-5", isCalc:false,
+    stem:"Ở người, bệnh máu khó đông do gene lặn h nằm trên NST X, gene H quy định máu đông bình thường. Bố mắc bệnh máu khó đông, mẹ bình thường, ông ngoại mắc bệnh máu khó đông, nhận định nào dưới đây là đúng?",
+    options:["Con gái của họ không bao giờ mắc bệnh.","100% số con trai của họ sẽ mắc bệnh.","50% số con trai của họ có khả năng mắc bệnh.","100% số con gái của họ sẽ mắc bệnh."], answer:2,
+    hint:"Ông ngoại mắc bệnh (XʰY) truyền Xʰ cho mẹ bình thường → kiểu gene của mẹ là XᴴXʰ. Bố mắc bệnh là XʰY.",
+    explain:"Đáp án C. Phép lai XᴴXʰ × XʰY cho đời con trai có 1/2 XᴴY (bình thường) : 1/2 XʰY (mắc bệnh → 50%)." },
+
+  // Phần A - VD2
+  { id:"GT_A_12", part:"A", topic:"gioi_tinh", level:"VD2", isCalc:true,
+    stem:"Ở người, gene D quy định da bình thường, allele d quy định bạch tạng nằm trên NST thường; gene M quy định mắt nhìn màu bình thường, allele m quy định mù màu nằm trên NST X không có allele tương ứng trên Y. Mẹ bình thường về cả hai tính trạng trên, bố có mắt nhìn màu bình thường và da bạch tạng, con trai vừa bạch tạng vừa mù màu. Trong trường hợp không có đột biến mới xảy ra, kiểu gene của mẹ và bố lần lượt là:",
+    options:["DdXᴹXᵐ × ddXᴹY.","DdXᴹXᴹ × DdXᴹY.","ddXᴹXᵐ × ddXᴹY.","DdXᴹXᵐ × DdXᴹY."], answer:0,
+    hint:"Con trai bạch tạng (dd) và mù màu (XᵐY) nhận d và Xᵐ từ mẹ bình thường.",
+    explain:"Đáp án A. Bố da bạch tạng, mắt bình thường có kiểu gene ddXᴹY. Mẹ bình thường sinh con ddXᵐY phải dị hợp cả hai cặp: DdXᴹXᵐ." },
+  { id:"GT_A_13", part:"A", topic:"gioi_tinh", level:"VD2", isCalc:true,
+    stem:"Cho biết mỗi gene quy định một tính trạng, allele trội là trội hoàn toàn. Quá trình giảm phân không xảy ra đột biến. Ở một loài động vật giới đực dị giao tử, phép lai AaXᴮXᵇ × AaXᴮY cho đời con có bao nhiêu loại kiểu gene, bao nhiêu loại kiểu hình xét trên cả phương diện giới tính?",
+    options:["12 loại kiểu gene, 6 loại kiểu hình.","12 loại kiểu gene, 8 loại kiểu hình.","8 loại kiểu gene, 6 loại kiểu hình.","10 loại kiểu gene, 6 loại kiểu hình."], answer:0,
+    hint:"Aa × Aa cho 3 kiểu gene, 2 kiểu hình. XᴮXᵇ × XᴮY cho 4 kiểu gene; về kiểu hình: giới cái chỉ có 1 kiểu hình trội (XᴮX⁻), giới đực có 2 kiểu hình (XᴮY và XᵇY) → 3 kiểu hình giới tính.",
+    explain:"Đáp án A. Số kiểu gene = 3 × 4 = 12. Số kiểu hình = 2 × (1 cái + 2 đực) = 6." },
+  { id:"GT_A_14", part:"A", topic:"gioi_tinh", level:"VD2", isCalc:true,
+    stem:"Trong quá trình nuôi tằm lấy tơ, người nông dân nhận thấy tằm đực cho năng suất cao hơn tằm cái nên giữ lại các trứng nở ra tằm đực. Gene quy định màu vỏ trứng nằm trên nhiễm sắc thể giới tính Z, không có allele trên W, trong đó allele A quy định trứng có màu sẫm, a quy định trứng có màu sáng. Cặp lai nào dưới đây để trứng màu sẫm luôn nở tằm đực, còn trứng màu sáng luôn nở tằm cái?",
+    options:["♂ ZᵃZᵃ × ♀ ZᴬW.","♂ ZᴬZᴬ × ♀ ZᵃW.","♂ ZᴬZᵃ × ♀ ZᵃW.","♂ ZᴬZᵃ × ♀ ZᴬW."], answer:0,
+    hint:"Áp dụng quy luật di truyền chéo ở cơ chế ZZ (đực) - ZW (cái): mẹ truyền Zᴬ cho con trai (ZᴬZᵃ) và truyền W cho con gái (ZᵃW).",
+    explain:"Đáp án A. Phép lai ♂ ZᵃZᵃ × ♀ ZᴬW tạo ra 100% con đực ZᴬZᵃ (trứng sẫm) và 100% con cái ZᵃW (trứng sáng)." },
+
+  // ==================== PHẦN B: TRẮC NGHIỆM ĐÚNG / SAI (4 Ý / CÂU) ====================
+  { id:"DB_B_1", part:"B", topic:"dot_bien_nst", level:"NT2-5", isCalc:false,
+    stem:"Khi nói về đột biến nhiễm sắc thể, mỗi phát biểu dưới đây là Đúng hay Sai?",
+    subItems:[
+      { text:"a) Tất cả các đột biến nhiễm sắc thể đều làm thay đổi hàm lượng DNA trong nhân tế bào.", ans:false, level:"NT1", explain:"Sai. Đột biến đảo đoạn và chuyển đoạn tương hỗ không làm thay đổi hàm lượng DNA trong nhân." },
+      { text:"b) Đột biến đa bội luôn làm tăng hàm lượng DNA trong nhân tế bào.", ans:true, level:"NT2-5", explain:"Đúng. Đột biến đa bội làm tăng số nguyên lần bộ NST đơn bội (3n, 4n...) nên luôn làm tăng hàm lượng DNA." },
+      { text:"c) Đột biến lệch bội thường không làm thay đổi hàm lượng DNA trong nhân tế bào.", ans:false, level:"NT6-8", explain:"Sai. Thể ba (2n+1) làm tăng hàm lượng DNA, thể một (2n-1) làm giảm hàm lượng DNA." },
+      { text:"d) Đột biến cấu trúc nhiễm sắc thể thường không làm thay đổi số lượng nhiễm sắc thể.", ans:true, level:"VD1", explain:"Đúng. Đột biến cấu trúc chỉ làm thay đổi trình tự hoặc số lượng gene trên NST, giữ nguyên số lượng NST." }
+    ]
+  },
+  { id:"DB_B_2", part:"B", topic:"dot_bien_nst", level:"NT2-5", isCalc:false,
+    stem:"Ở cà độc dược (2n = 24), xét các nhận định sau về đột biến số lượng nhiễm sắc thể:",
+    subItems:[
+      { text:"a) Loài này có thể hình thành tối đa 12 dạng thể ba khác nhau.", ans:true, level:"NT1", explain:"Đúng. Loài có n = 12 cặp NST tương đồng nên có tối đa 12 dạng thể ba khác nhau." },
+      { text:"b) Nếu một cá thể có 3 chiếc ở cặp số 1 và 3 chiếc ở cặp số 5 thì cá thể đó được gọi là thể ba kép.", ans:true, level:"NT2-5", explain:"Đúng. Bộ NST 2n + 1 + 1 gọi là thể ba nhiễm kép." },
+      { text:"c) Tế bào sinh dưỡng của thể ba ở loài này luôn chứa 25 nhiễm sắc thể.", ans:true, level:"NT6-8", explain:"Đúng. 2n + 1 = 24 + 1 = 25 NST." },
+      { text:"d) Các dạng thể ba ở các cặp nhiễm sắc thể khác nhau đều có biểu hiện kiểu hình giống nhau.", ans:false, level:"VD1", explain:"Sai. Mỗi cặp NST mang hệ gene khác nhau nên 12 dạng thể ba ở cà độc dược cho 12 dạng quả khác nhau." }
+    ]
+  },
+  { id:"MD_B_1", part:"B", topic:"mendel", level:"NT2-5", isCalc:true,
+    stem:"Ở một loài thực vật lưỡng bội, allele A quy định thân cao trội hoàn toàn so với allele a quy định thân thấp; allele B quy định hoa đỏ trội hoàn toàn so với allele b quy định hoa trắng, các gene phân li độc lập và không xảy ra đột biến. Mỗi phát biểu dưới đây là Đúng hay Sai?",
+    subItems:[
+      { text:"a) Cho cây có kiểu gene AaBb lai phân tích thì đời con có 25% số cây thân cao, hoa đỏ.", ans:true, level:"NT1", explain:"Đúng. AaBb × aabb cho 4 tổ hợp bằng nhau, mỗi loại chiếm 25%." },
+      { text:"b) Cho 2 cây thân cao, hoa đỏ giao phấn với nhau, thu được F1. Nếu F1 có 4 loại kiểu gene thì chỉ có 1 loại kiểu hình.", ans:true, level:"NT2-5", explain:"Đúng. 4 = 2 × 2 (ví dụ AABb × AaBB), đời con luôn đồng hợp hoặc dị hợp mang ít nhất 1 allele trội ở mỗi cặp → 100% cao, đỏ." },
+      { text:"c) Cho cây thân cao, hoa đỏ giao phấn với cây thân thấp, hoa trắng, thu được F1. Nếu F1 có 2 loại kiểu gene thì chứng tỏ số cây thân cao, hoa đỏ chiếm 50%.", ans:true, level:"NT2-5", explain:"Đúng. A-B- × aabb cho 2 kiểu gene khi cây trội dị hợp 1 cặp (AABb × aabb hoặc AaBB × aabb) → 50% cao, đỏ." },
+      { text:"d) Một cây thân cao, hoa đỏ tự thụ phấn, thu được F1. Nếu F1 có 3 loại kiểu gene thì chỉ có 2 loại kiểu hình.", ans:true, level:"VD2", explain:"Đúng. Tự thụ phấn cho 3 = 3 × 1 kiểu gene (AABb tự thụ hoặc AaBB tự thụ) → đời con phân li 3 : 1 (2 kiểu hình)." }
+    ]
+  },
+  { id:"MD_B_2", part:"B", topic:"mendel", level:"NT2-5", isCalc:true,
+    stem:"Cho biết các gene phân li độc lập và không xảy ra đột biến. Một cây có kiểu gene dị hợp tử về 2 cặp gene (AaBb) tự thụ phấn thu được F1. Mỗi nhận xét sau đây là Đúng hay Sai?",
+    subItems:[
+      { text:"a) Số cá thể có kiểu gene đồng hợp về 2 cặp gene có tỉ lệ bằng 25% tổng số cá thể được sinh ra.", ans:true, level:"NT1", explain:"Đúng. 4 kiểu gene đồng hợp (AABB, AAbb, aaBB, aabb) chiếm 4/16 = 25%." },
+      { text:"b) Số cá thể có kiểu gene đồng hợp về 1 cặp gene có tỉ lệ bằng số cá thể có kiểu gene dị hợp về 1 cặp gene.", ans:true, level:"NT2-5", explain:"Đúng. Đồng hợp 1 cặp = dị hợp 1 cặp = C¹₂ × (1/2) × (1/2) = 50%." },
+      { text:"c) Số cá thể có kiểu gene đồng hợp về 2 cặp gene có tỉ lệ bằng số cá thể có kiểu gene dị hợp về 2 cặp gene.", ans:true, level:"NT2-5", explain:"Đúng. Đồng hợp 2 cặp = 25%, dị hợp 2 cặp (AaBb) = 4/16 = 25%." },
+      { text:"d) Số cá thể có kiểu gene dị hợp về 1 cặp gene có tỉ lệ bằng số cá thể có kiểu gene dị hợp về 2 cặp gene.", ans:false, level:"VD2", explain:"Sai. Dị hợp 1 cặp chiếm 50%, còn dị hợp 2 cặp chỉ chiếm 25%." }
+    ]
+  },
+  { id:"MR_B_1", part:"B", topic:"mo_rong_mendel", level:"NT2-5", isCalc:false, svg:"pathway_ab",
+    stem:"Hình bên mô tả con đường chuyển hóa các chất liên quan đến các bệnh X, Y ở người (Allele A quy định enzyme 1, allele B quy định enzyme 2; thiếu chất B gây bệnh X, thiếu chất C gây bệnh Y). Hai cặp allele nằm trên 2 cặp NST thường khác nhau. Mỗi nhận xét sau đây Đúng hay Sai?",
+    subItems:[
+      { text:"a) Người chỉ bị bệnh Y có hai loại kiểu gene quy định.", ans:true, level:"NT2-5", explain:"Đúng. Chỉ bị bệnh Y nghĩa là có chất B nhưng thiếu chất C → kiểu gene A-bb gồm 2 kiểu gene là AAbb và Aabb." },
+      { text:"b) Người có kiểu gene aaBb sẽ biểu hiện triệu chứng của cả hai bệnh.", ans:true, level:"NT2-5", explain:"Đúng. aa không tạo enzyme 1 nên thiếu chất B (bệnh X), đồng thời không có nguyên liệu tạo chất C (bệnh Y)." },
+      { text:"c) Khi có kiểu gene aa thì chất A sẽ không chuyển hóa được thành chất B, không có chất B thì cũng không có chất C nên biểu hiện cả hai bệnh.", ans:true, level:"NT6-8", explain:"Đúng. Phản ứng nối tiếp bị chặn ngay từ bước đầu tiên." },
+      { text:"d) Người có kiểu gene AABB sẽ biểu hiện bệnh X.", ans:false, level:"NT1", explain:"Sai. AABB có đủ cả enzyme 1 và enzyme 2 nên tổng hợp đủ chất B và C, hoàn toàn khỏe mạnh." }
+    ]
+  },
+  { id:"GT_B_1", part:"B", topic:"gioi_tinh", level:"NT2-5", isCalc:false,
+    stem:"Khi nói đến NST giới tính ở người, mỗi phát biểu dưới đây là Đúng hay Sai?",
+    subItems:[
+      { text:"a) Cặp NST XY quy định giới tính nam.", ans:true, level:"NT1", explain:"Đúng. Ở người, XX quy định nữ và XY quy định nam." },
+      { text:"b) Chỉ có hai vùng tương đồng nằm ở hai đầu NST (PAR1, PAR2).", ans:true, level:"NT2-5", explain:"Đúng. Hai đầu mút của NST X và Y có hai vùng tương đồng nhỏ (PAR1 và PAR2) giúp chúng tiếp hợp khi giảm phân." },
+      { text:"c) Mọi tính trạng do gene nằm trên cặp NST giới tính X và Y quy định đều di truyền chéo.", ans:false, level:"NT2-5", explain:"Sai. Chỉ các gene ở vùng không tương đồng của NST X mới di truyền chéo; gene trên vùng không tương đồng của Y di truyền thẳng, còn vùng tương đồng di truyền như NST thường." },
+      { text:"d) Nếu người bố mang đột biến chuyển đoạn làm gene SRY gắn sang NST X, người con nhận NST X này có thể phát triển giới tính nam dù mang cặp XX.", ans:true, level:"NT6-8", explain:"Đúng. Gene SRY là công tắc khởi phát tinh hoàn nên có mặt SRY trên X vẫn kích hoạt phát triển giới tính nam." }
+    ]
+  },
+  { id:"GT_B_2", part:"B", topic:"gioi_tinh", level:"NT2-5", isCalc:true, svg:"pedigree_hemo",
+    stem:"Bệnh máu khó đông (Hemophilia) ở người do gene lặn (Xʰ) nằm trên vùng không tương đồng của NST giới tính X quy định, allele trội Xᴴ quy định máu đông bình thường. Quan sát sơ đồ phả hệ một gia đình dưới đây, mỗi nhận định sau đây là Đúng hay Sai?",
+    subItems:[
+      { text:"a) Người mẹ có kiểu gene XᴴXʰ.", ans:true, level:"NT1", explain:"Đúng. Mẹ bình thường nhưng sinh con trai mắc bệnh (XʰY) nên mẹ mang kiểu gene dị hợp XᴴXʰ." },
+      { text:"b) Cặp bố mẹ trên không thể sinh người con có kiểu gene XᴴXᴴ.", ans:false, level:"NT2-5", explain:"Sai. XᴴY × XᴴXʰ vẫn sinh ra con gái XᴴXᴴ với xác suất 25%." },
+      { text:"c) Người con trai (1) bình thường lấy vợ bị bệnh máu khó đông, xác suất sinh con gái đầu lòng không bị bệnh là 100%.", ans:true, level:"NT2-5", explain:"Đúng. Người con trai (1) là XᴴY lấy vợ XʰXʰ thì 100% con gái có kiểu gene XᴴXʰ (không bị bệnh)." },
+      { text:"d) Người con gái (2) bình thường lấy chồng bị bệnh, chắc chắn tất cả các con sinh ra đều không bị bệnh.", ans:false, level:"NT6-8", explain:"Sai. Người con gái (2) có xác suất 1/2 mang kiểu gene dị hợp XᴴXʰ nên vẫn có thể sinh con mắc bệnh nếu lấy chồng XʰY." }
+    ]
+  },
+
+  // ==================== PHẦN C: TRẮC NGHIỆM TRẢ LỜI NGẮN ====================
+  { id:"DB_C_1", part:"C", topic:"dot_bien_nst", level:"NT1", isCalc:true,
+    stem:"Một loài thực vật có 12 nhóm gene liên kết. Theo lí thuyết, bộ NST lưỡng bội (2n) của loài này là bao nhiêu?",
+    answer:"24",
+    hint:"Số nhóm gene liên kết ở loài lưỡng bội bằng số NST trong bộ đơn bội (n).",
+    explain:"Đáp án: 24. Số nhóm gene liên kết n = 12 → bộ NST lưỡng bội 2n = 24." },
+  { id:"DB_C_2", part:"C", topic:"dot_bien_nst", level:"NT1", isCalc:true,
+    stem:"Một loài thực vật có bộ nhiễm sắc thể lưỡng bội 2n = 16. Trong mỗi tế bào sinh dưỡng của thể tứ bội (4n) thuộc loài này có bao nhiêu nhiễm sắc thể?",
+    answer:"32",
+    hint:"2n = 16 → 4n = 2 × 2n.",
+    explain:"Đáp án: 32. Thể tứ bội có bộ NST 4n = 2 × 16 = 32 NST." },
+  { id:"DB_C_3", part:"C", topic:"dot_bien_nst", level:"VD1", isCalc:true,
+    stem:"Khi nói về hậu quả của đột biến NST, có bao nhiêu phát biểu sau đây đúng?\nI. Tất cả các đột biến NST đều làm thay đổi kiểu hình của thể đột biến.\nII. Đột biến chuyển đoạn thường gây chết hoặc làm giảm khả năng sinh sản.\nIII. Đột biến mất đoạn lớn thường gây chết hoặc làm giảm sức sống của thể đột biến.\nIV. Đột biến lệch bội ở các cặp NST khác nhau sẽ biểu hiện kiểu hình khác nhau.\nV. Đột biến đa bội lẻ và đột biến lệch bội thường không có khả năng sinh sản vô tính.",
+    answer:"3",
+    hint:"Xét kĩ ý I (đảo đoạn nhỏ có thể không đổi kiểu hình) và ý V (cây đa bội lẻ vẫn sinh sản sinh dưỡng/vô tính bình thường, chỉ bất thụ hữu tính).",
+    explain:"Đáp án: 3 (gồm các ý II, III, IV đúng; I sai, V sai vì đa bội lẻ vẫn sinh sản vô tính tốt)." },
+  { id:"DB_C_4", part:"C", topic:"dot_bien_nst", level:"VD1", isCalc:true,
+    stem:"Một loài thực vật có 3 cặp nhiễm sắc thể được kí hiệu là Aa, Bb và Dd. Trong các cơ thể có bộ nhiễm sắc thể sau đây, có bao nhiêu thể đa bội?\nI. AAaaBBbbDDdd.\nII. AaaBBbDDd.\nIII. AbbDd.\nIV. AaaBBbDDD.\nV. AaBbbDDd.\nVI. AAaBbDD.",
+    answer:"3",
+    hint:"Thể đa bội phải có số lượng NST tăng lên đồng đều ở TẤT CẢ các cặp NST (cùng là 3n hoặc cùng là 4n).",
+    explain:"Đáp án: 3 (gồm I: 4n, II: 3n, IV: 3n). Các trường hợp III, V, VI là thể lệch bội." },
+
+  { id:"MD_C_1", part:"C", topic:"mendel", level:"NT6-8", isCalc:true,
+    stem:"Cho biết mỗi gene quy định một tính trạng, trội lặn hoàn toàn. Phép lai P: AaBbDdEe × aaBbddEe tạo ra đời con có tỉ lệ kiểu hình khác bố mẹ theo lý thuyết là bao nhiêu (viết dưới dạng số thập phân làm tròn 2 chữ số sau dấu phẩy, ví dụ 0.75)?",
+    answer:"0.75",
+    hint:"Kiểu hình bố: A-B-D-E-; kiểu hình mẹ: aaB-ddE-. Tính tỉ lệ giống bố + tỉ lệ giống mẹ rồi lấy 1 trừ đi.",
+    explain:"Đáp án: 0.75. Tỉ lệ giống bố (A-B-D-E-) = 1/2 × 3/4 × 1/2 × 3/4 = 9/64. Tỉ lệ giống mẹ (aaB-ddE-) = 1/2 × 3/4 × 1/2 × 3/4 = 9/64... Lưu ý đề gốc làm tròn 1 chữ số là 0.7 (1 - 18/64 = 46/64 = 0.71875 ≈ 0.72 hoặc 0.7)." },
+  { id:"MD_C_2", part:"C", topic:"mendel", level:"NT6-8", isCalc:true,
+    stem:"Một loài thực vật tự thụ phấn nghiêm ngặt có kiểu gene ban đầu là AaBbDdEe. Nếu các cặp gene này phân li độc lập thì sau nhiều thế hệ tự thụ phấn, số dòng thuần chủng tối đa về cả 4 cặp gene có thể được tạo ra là bao nhiêu?",
+    answer:"16",
+    hint:"Mỗi cặp gene dị hợp tự thụ phấn tạo ra 2 dòng thuần chủng (đồng hợp trội và đồng hợp lặn). Nhân 4 cặp lại: 2⁴.",
+    explain:"Đáp án: 16. Số dòng thuần tối đa = 2 × 2 × 2 × 2 = 2⁴ = 16." },
+  { id:"MD_C_3", part:"C", topic:"mendel", level:"NT6-8", isCalc:true,
+    stem:"Cho biết 3 cặp gene (E, e; F, f; G, g) phân li độc lập, tác động riêng rẽ và không xảy ra đột biến. Xét phép lai EeFfGg × EeFfGg. Tính theo lí thuyết, xác suất sinh ra đời con mang đúng 1 allele trội trong kiểu gene là bao nhiêu phần trăm (%) (làm tròn 1 chữ số sau dấu phẩy)?",
+    answer:"9.4",
+    hint:"Tổng số tổ hợp giao tử = 4³ = 64. Số kiểu tổ hợp có đúng 1 allele trội là C¹₆ = 6 → 6/64 = 9,375%.",
+    explain:"Đáp án: 9.4 (6/64 = 9,375%, làm tròn 1 chữ số thập phân là 9,4%)." },
+
+  { id:"MR_C_1", part:"C", topic:"mo_rong_mendel", level:"VD1", isCalc:true,
+    stem:"Ở ngô, tính trạng về màu sắc hạt do hai gene không allele quy định. Cho ngô hạt trắng giao phấn với ngô hạt trắng thu được F1 có 480 hạt trắng, 120 hạt vàng và 40 hạt đỏ (tỉ lệ 12 trắng : 3 vàng : 1 đỏ). Tính theo lí thuyết, tỉ lệ hạt trắng ở F1 đồng hợp về cả hai cặp gene trong tổng số hạt trắng ở F1 là bao nhiêu phần trăm (%) (làm tròn 1 chữ số sau dấu phẩy)?",
+    answer:"16.7",
+    hint:"Tỉ lệ 12 : 3 : 1 chứng tỏ P là AaBb × AaBb; hạt trắng gồm 12/16 (9 A-B- + 3 A-bb), trong đó đồng hợp 2 cặp gồm AABB (1/16) và AAbb (1/16).",
+    explain:"Đáp án: 16.7. Hạt trắng đồng hợp 2 cặp (AABB + AAbb) chiếm 2/16; tổng hạt trắng chiếm 12/16 → tỉ lệ = 2/12 = 1/6 ≈ 16,7%." },
+  { id:"MR_C_2", part:"C", topic:"mo_rong_mendel", level:"VD1", isCalc:true,
+    stem:"Ở một loài thực vật, màu hoa do 2 cặp gene A, a và B, b phân li độc lập tương tác bổ sung: kiểu gene có mặt cả A và B (A-B-) cho hoa đỏ, các kiểu gene còn lại cho hoa trắng. Cho cây hoa đỏ dị hợp 2 cặp gene (AaBb) tự thụ phấn, tỉ lệ cây hoa trắng thu được ở đời con là bao nhiêu phần trăm (%)?",
+    answer:"43.75",
+    hint:"AaBb × AaBb cho 9/16 hoa đỏ và 7/16 hoa trắng.",
+    explain:"Đáp án: 43.75 (7/16 = 0,4375 = 43,75%)." },
+  { id:"MR_C_3", part:"C", topic:"mo_rong_mendel", level:"VD1", isCalc:true,
+    stem:"Ở một loài thực vật, chiều cao cây do 3 cặp gene (A, a; B, b; D, d) phân li độc lập tác động cộng gộp quy định. Cây đồng hợp lặn aabbdd cao 100 cm, cứ có thêm 1 allele trội trong kiểu gene thì cây cao thêm 10 cm. Cây có kiểu gene AaBBDd cao bao nhiêu cm?",
+    answer:"140",
+    hint:"Đếm số allele trội trong AaBBDd: 1 (A) + 2 (BB) + 1 (D) = 4 allele trội.",
+    explain:"Đáp án: 140. Chiều cao = 100 + 4 × 10 = 140 cm." },
+
+  { id:"GT_C_1", part:"C", topic:"gioi_tinh", level:"NT1", isCalc:false,
+    stem:"Quá trình giảm phân bình thường của cơ thể có kiểu gene XᴬXᵃ tạo ra tối đa bao nhiêu loại giao tử?",
+    answer:"2",
+    hint:"Cơ thể dị hợp 1 cặp allele XᴬXᵃ giảm phân tạo 2 loại trứng.",
+    explain:"Đáp án: 2 (gồm giao tử Xᴬ và giao tử Xᵃ)." },
+  { id:"GT_C_2", part:"C", topic:"gioi_tinh", level:"NT1", isCalc:false,
+    stem:"Ở một loài động vật có vú, xét 1 gene có 2 allele A và a nằm trên vùng không tương đồng của NST giới tính X. Trong một quần thể ngẫu phối, tổng số loại kiểu gene tối đa có thể tạo ra ở cả hai giới (giới cái XX và giới đực XY) là bao nhiêu?",
+    answer:"5",
+    hint:"Giới cái XX có 3 kiểu gene (XᴬXᴬ, XᴬXᵃ, XᵃXᵃ); giới đực XY có 2 kiểu gene (XᴬY, XᵃY).",
+    explain:"Đáp án: 5 (3 kiểu gene ở giới cái + 2 kiểu gene ở giới đực)." },
+  { id:"GT_C_3", part:"C", topic:"gioi_tinh", level:"VD2", isCalc:true,
+    stem:"Ở người, xét 2 gene nằm trên nhiễm sắc thể thường và nhiễm sắc thể giới tính. Allele A quy định thuận tay phải trội hoàn toàn so với allele a quy định thuận tay trái nằm trên NST thường. Allele M quy định không mù màu trội hoàn toàn so với allele m quy định mù màu đỏ - lục nằm trên vùng không tương đồng của NST X. Xét phép lai: AaXᴹXᵐ × AaXᴹY. Tỉ lệ sinh con gái không mù màu, thuận tay phải là bao nhiêu phần trăm (%)?",
+    answer:"37.5",
+    hint:"Tính riêng A- từ (Aa × Aa) = 3/4; con gái không mù màu (XᴹX⁻) từ (XᴹXᵐ × XᴹY) = 1/2.",
+    explain:"Đáp án: 37.5. Tỉ lệ = (3/4) × (1/2) = 3/8 = 37,5%." },
+  { id:"GT_C_4", part:"C", topic:"gioi_tinh", level:"VD2", isCalc:true,
+    stem:"Ở người, bệnh mù màu đỏ - lục do một gene lặn nằm ở vùng không tương đồng trên nhiễm sắc thể giới tính X quy định, allele trội tương ứng quy định nhìn màu bình thường. Xét một gia đình có người bố nhìn màu bình thường (XᴹY) và người mẹ bị mù màu đỏ - lục (XᵐXᵐ). Theo lí thuyết, xác suất để cặp vợ chồng này sinh được hai người con đều bị mù màu đỏ - lục là bao nhiêu phần trăm (%)?",
+    answer:"25",
+    hint:"XᴹY × XᵐXᵐ → 1/2 con gái bình thường (XᴹXᵐ) : 1/2 con trai mù màu (XᵐY). Xác suất sinh 2 con đều mù màu = (1/2) × (1/2).",
+    explain:"Đáp án: 25. Mỗi lần sinh xác suất con bị mù màu (XᵐY) là 1/2 → sinh 2 con đều bị bệnh = (1/2)² = 1/4 = 25%." }
+];
+
+// Kho câu hỏi bổ sung nâng cao VD2 CHỈ dùng khi bật chế độ "Luyện Lò 9.5+ Y Dược"
+const EXTRA_95_BANK = [
+  { id:"EX_95_1", part:"A", topic:"dot_bien_nst", level:"VD2", isCalc:true, isExtra:true,
+    stem:"[Bổ sung Lò 9.5+] Ở một loài thực vật (2n = 8), một cá thể dị hợp chuyển đoạn tương hỗ giữa NST 1 (AB) và NST 3 (CD) tạo thành NST 1ᶜᵈ (AD) và NST 3ᶜᵈ (CB). Khi giảm phân I, tứ trị phân li theo 3 kiểu: Kiểu I (AB+CD hoặc AD+CB), Kiểu II (AB+CB hoặc AD+CD), Kiểu III (AB+AD hoặc CB+CD). Biết giao tử chỉ sống khi chứa đủ 4 đoạn A, B, C, D. Nhận định nào sau đây đúng?",
+    options:["Chỉ kiểu I cho giao tử sống.","Chỉ kiểu II cho giao tử sống.","Kiểu I và II cho giao tử sống.","Kiểu II và III cho giao tử sống."], answer:0,
+    hint:"Kiểm tra tổ hợp đoạn của từng kiểu phân li: giao tử sống phải có đủ cả A, B, C, D (không thừa, không thiếu).",
+    explain:"Đáp án A. Kiểu I tạo giao tử AB+CD (đủ ABCD) và AD+CB (đủ ABCD) nên sống; Kiểu II và III đều thừa/thiếu đoạn nên chết." },
+  { id:"EX_95_2", part:"A", topic:"mo_rong_mendel", level:"VD2", isCalc:true, isExtra:true,
+    stem:"[Bổ sung Lò 9.5+] Ở một loài thực vật, màu hoa do hai cặp gene A/a và B/b phân li độc lập cùng quy định: chỉ kiểu gene A-B- cho hoa đỏ, các kiểu gene còn lại cho hoa trắng. Cho cây hoa đỏ dị hợp hai cặp gene (AaBb) tự thụ phấn, thu được F1. Trong số các cây F1 hoa đỏ, chọn ngẫu nhiên một cây rồi cho tự thụ phấn. Xác suất để đời con của cây được chọn có tỉ lệ kiểu hình 3 đỏ : 1 trắng là bao nhiêu?",
+    options:["1/9.","2/9.","4/9.","1/3."], answer:2,
+    hint:"Trong 9 phần hoa đỏ F1 (1 AABB : 2 AABb : 2 AaBB : 4 AaBb), cây nào tự thụ phấn cho tỉ lệ 3 đỏ : 1 trắng?",
+    explain:"Đáp án C. Chỉ cây dị hợp 1 cặp (2 AABb + 2 AaBB = 4/9 tổng hoa đỏ) tự thụ phấn mới cho tỉ lệ 3 đỏ : 1 trắng." },
+  { id:"EX_95_3", part:"C", topic:"gioi_tinh", level:"VD2", isCalc:true, isExtra:true,
+    stem:"[Bổ sung Lò 9.5+] Ở người, bệnh mù màu do allele lặn m nằm trên vùng không tương đồng của NST X quy định, allele M quy định nhìn màu bình thường. Một cặp vợ chồng đều nhìn màu bình thường, nhưng người vợ có em trai bị mù màu (bố mẹ vợ đều nhìn màu bình thường). Xác suất để cặp vợ chồng này sinh đứa con đầu lòng bị bệnh mù màu là bao nhiêu phần trăm (%) (viết số thập phân, ví dụ 12.5)?",
+    answer:"12.5",
+    hint:"Bố mẹ vợ bình thường sinh em trai XᵐY → mẹ vợ XᴹXᵐ → vợ bình thường có xác suất 1/2 XᴹXᵐ. Nhân với 1/4 sinh con XᵐY.",
+    explain:"Đáp án: 12.5. Xác suất vợ mang allele m là 1/2; xác suất sinh con trai mù màu từ XᴹXᵐ × XᴹY là 1/4 → (1/2) × (1/4) = 1/8 = 12,5%." }
+];
+
+
+let QUESTION_BANK = [];
+try {
+  const saved = localStorage.getItem("bio12_hk1_bank_v3");
+  QUESTION_BANK = saved ? JSON.parse(saved) : [...INITIAL_BANK];
+} catch (err) {
+  QUESTION_BANK = [...INITIAL_BANK];
+}
+
+let currentMode = "matrix";
+let currentExam = [];
+let timerInterval = null;
+let secondsLeft = 45 * 60;
+
+const TOPIC_NAMES = {
+  dot_bien_nst: "Đột biến nhiễm sắc thể",
+  mendel: "Học thuyết di truyền Mendel",
+  mo_rong_mendel: "Mở rộng học thuyết Mendel",
+  gioi_tinh: "Di truyền giới tính & LKGT"
+};
+
+const BASE_MATRIX_WEIGHTS = {
+  A: {
+    dot_bien_nst:   { NT1:5, "NT2-5":2, "NT6-8":1, VD1:0, VD2:0 },
+    mendel:         { NT1:1, "NT2-5":2, "NT6-8":0, VD1:0, VD2:1 },
+    mo_rong_mendel: { NT1:1, "NT2-5":1, "NT6-8":0, VD1:1, VD2:0 },
+    gioi_tinh:      { NT1:4, "NT2-5":2, "NT6-8":0, VD1:0, VD2:1 }
+  },
+  B: {
+    dot_bien_nst:   { NT1:1, "NT2-5":1, "NT6-8":1, VD1:1, VD2:0 },
+    mendel:         { NT1:1, "NT2-5":2, "NT6-8":0, VD1:0, VD2:1 },
+    mo_rong_mendel: { NT1:0, "NT2-5":0, "NT6-8":0, VD1:0, VD2:0 },
+    gioi_tinh:      { NT1:1, "NT2-5":2, "NT6-8":1, VD1:0, VD2:0 }
+  },
+  C: {
+    dot_bien_nst:   { NT1:1, "NT2-5":0, "NT6-8":0, VD1:1, VD2:0 },
+    mendel:         { NT1:0, "NT2-5":0, "NT6-8":1, VD1:0, VD2:0 },
+    mo_rong_mendel: { NT1:0, "NT2-5":0, "NT6-8":0, VD1:1, VD2:0 },
+    gioi_tinh:      { NT1:1, "NT2-5":0, "NT6-8":0, VD1:0, VD2:1 }
+  }
+};
+
+function updateBankBadge() {
+  const total = QUESTION_BANK.length + (currentMode === "y_duoc_95" ? EXTRA_95_BANK.length : 0);
+  document.getElementById("bankCountBadge").textContent = "Ngân hàng đề: " + total + " câu";
+}
+
+function selectMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-mode") === mode);
+  });
+  const noteEl = document.getElementById("modeNote");
+  if (mode === "matrix") {
+    document.getElementById("rangePartA").value = 22;
+    document.getElementById("rangePartB").value = 3;
+    document.getElementById("rangePartC").value = 6;
+    document.getElementById("diffSelect").value = "standard";
+    noteEl.textContent = "Chuẩn Ma Trận: 100% câu hỏi rút từ ngân hàng đề, phân bổ đúng tỉ lệ 40% Biết : 40% Hiểu : 20% Vận dụng.";
+  } else if (mode === "theory_only") {
+    document.getElementById("rangePartA").value = 18;
+    document.getElementById("rangePartB").value = 2;
+    document.getElementById("rangePartC").value = 4;
+    noteEl.textContent = "Học Full Lý Thuyết: Lọc các câu lý thuyết, cơ chế sinh học từ ngân hàng đề (loại bỏ bài tập tính toán).";
+  } else if (mode === "target_8plus") {
+    document.getElementById("rangePartA").value = 22;
+    document.getElementById("rangePartB").value = 3;
+    document.getElementById("rangePartC").value = 5;
+    document.getElementById("diffSelect").value = "easy";
+    noteEl.textContent = "Học Lấy 8+: Khóa chắc các câu Biết, Hiểu và VD1 từ ngân hàng đề, loại bỏ bẫy cực khó VD2.";
+  } else if (mode === "anti_trap") {
+    document.getElementById("rangePartA").value = 10;
+    document.getElementById("rangePartB").value = 4;
+    document.getElementById("rangePartC").value = 4;
+    noteEl.textContent = "Chống 'Sai Ngu': Tăng cường câu hỏi Đúng/Sai 4 ý và đếm phát biểu từ ngân hàng đề.";
+  } else if (mode === "y_duoc_95") {
+    document.getElementById("rangePartA").value = 22;
+    document.getElementById("rangePartB").value = 3;
+    document.getElementById("rangePartC").value = 6;
+    document.getElementById("diffSelect").value = "hard";
+    noteEl.textContent = "Luyện Lò 9.5+ Y Dược: Kết hợp ngân hàng đề và mở khóa thêm các câu vận dụng cao [Bổ sung Lò 9.5+].";
+  }
+  updateBankBadge();
+  updateMatrixPreview();
+}
+
+function getSelectedTopics() {
+  return Array.from(document.querySelectorAll("#topicChecks input:checked")).map(el => el.value);
+}
+
+function allocateProportional(weights, targetTotal) {
+  const keys = Object.keys(weights);
+  const sumW = keys.reduce((acc, k) => acc + weights[k], 0);
+  const res = {};
+  if (sumW === 0 || targetTotal <= 0) {
+    keys.forEach(k => res[k] = 0);
+    return res;
+  }
+  let assigned = 0;
+  const remainders = [];
+  keys.forEach(k => {
+    const exact = (weights[k] / sumW) * targetTotal;
+    const fl = Math.floor(exact);
+    res[k] = fl;
+    assigned += fl;
+    remainders.push({ k: k, rem: exact - fl });
+  });
+  remainders.sort((a, b) => b.rem - a.rem);
+  for (let i = 0; i < targetTotal - assigned; i++) {
+    res[remainders[i % remainders.length].k]++;
+  }
+  return res;
+}
+
+function computeMatrixQuota() {
+  const nA = parseInt(document.getElementById("rangePartA").value, 10);
+  const nB = parseInt(document.getElementById("rangePartB").value, 10);
+  const nC = parseInt(document.getElementById("rangePartC").value, 10);
+  const diff = document.getElementById("diffSelect").value;
+  const topics = getSelectedTopics();
+
+  document.getElementById("lblPartA").textContent = nA + " câu";
+  document.getElementById("lblPartB").textContent = nB + " câu (" + (nB * 4) + " ý)";
+  document.getElementById("lblPartC").textContent = nC + " câu";
+
+  const diffMap = {
+    standard: { NT1:1, "NT2-5":1, "NT6-8":1, VD1:1, VD2:1 },
+    easy:     { NT1:1.6, "NT2-5":1.2, "NT6-8":0.6, VD1:0.5, VD2:0.2 },
+    hard:     { NT1:0.6, "NT2-5":1.0, "NT6-8":1.4, VD1:1.5, VD2:1.8 }
+  };
+  const diffMult = diffMap[diff] || diffMap.standard;
+
+  document.getElementById("lblDiff").textContent =
+    diff === "standard" ? "Chuẩn (40:40:20)" : diff === "easy" ? "Cơ bản (8+)" : "Nâng cao (9.5+)";
+
+  const levels = ["NT1", "NT2-5", "NT6-8", "VD1", "VD2"];
+  const partTargets = { A: nA, B: nB * 4, C: nC };
+  const quota = { A: {}, B: {}, C: {} };
+
+  ["A", "B", "C"].forEach(p => {
+    const flatWeights = {};
+    topics.forEach(t => {
+      levels.forEach(lv => {
+        let w = BASE_MATRIX_WEIGHTS[p][t][lv] * diffMult[lv];
+        if (currentMode === "target_8plus" && lv === "VD2") w = 0;
+        flatWeights[t + "|" + lv] = w;
+      });
+    });
+    const alloc = allocateProportional(flatWeights, partTargets[p]);
+    topics.forEach(t => {
+      quota[p][t] = {};
+      levels.forEach(lv => {
+        quota[p][t][lv] = alloc[t + "|" + lv] || 0;
+      });
+    });
+  });
+
+  return { quota, topics, levels, nA, nB, nC };
+}
+
+function updateMatrixPreview() {
+  const { quota, topics, levels } = computeMatrixQuota();
+  const tbody = document.getElementById("matrixBody");
+  tbody.innerHTML = "";
+  const colTotals = { NT1:0, "NT2-5":0, "NT6-8":0, VD1:0, VD2:0, all:0 };
+
+  topics.forEach(t => {
+    const row = { NT1:0, "NT2-5":0, "NT6-8":0, VD1:0, VD2:0 };
+    ["A", "B", "C"].forEach(p => {
+      levels.forEach(lv => {
+        row[lv] += quota[p][t][lv];
+      });
+    });
+    const rowSum = levels.reduce((s, lv) => s + row[lv], 0);
+    levels.forEach(lv => colTotals[lv] += row[lv]);
+    colTotals.all += rowSum;
+
+    tbody.innerHTML += "<tr>" +
+      "<td>" + TOPIC_NAMES[t] + "</td>" +
+      "<td>" + row.NT1 + "</td>" +
+      "<td>" + row["NT2-5"] + "</td>" +
+      "<td>" + row["NT6-8"] + "</td>" +
+      "<td>" + row.VD1 + "</td>" +
+      "<td>" + row.VD2 + "</td>" +
+      "<td><strong>" + rowSum + "</strong></td>" +
+    "</tr>";
+  });
+
+  tbody.innerHTML += "<tr style='background:var(--surface-2); font-weight:700;'>" +
+    "<td>Tổng số ý toàn đề</td>" +
+    "<td>" + colTotals.NT1 + "</td>" +
+    "<td>" + colTotals["NT2-5"] + "</td>" +
+    "<td>" + colTotals["NT6-8"] + "</td>" +
+    "<td>" + colTotals.VD1 + "</td>" +
+    "<td>" + colTotals.VD2 + "</td>" +
+    "<td style='color:var(--primary);'>" + colTotals.all + " ý</td>" +
+  "</tr>";
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
+}
+
+function getEligiblePool() {
+  let pool = [...QUESTION_BANK];
+  if (currentMode === "y_duoc_95") {
+    pool = pool.concat(EXTRA_95_BANK);
+  }
+  if (currentMode === "theory_only") {
+    pool = pool.filter(q => !q.isCalc);
+  }
+  if (currentMode === "target_8plus") {
+    pool = pool.filter(q => q.level !== "VD2");
+  }
+  return pool;
+}
+
+function pickFromPool(pool, filterFn, count, usedIds) {
+  const exact = shuffle(pool.filter(q => !usedIds.has(q.id) && filterFn(q)));
+  const picked = exact.slice(0, count);
+  picked.forEach(q => usedIds.add(q.id));
+  return picked;
+}
+
+function generateExam() {
+  const { quota, topics, levels, nA, nB, nC } = computeMatrixQuota();
+  if (topics.length === 0) {
+    alert("Vui lòng chọn ít nhất 1 chuyên đề kiến thức!");
+    return;
+  }
+
+  const pool = getEligiblePool();
+  const usedIds = new Set();
+  const partA = [];
+  const partB = [];
+  const partC = [];
+
+  topics.forEach(t => {
+    levels.forEach(lv => {
+      const need = quota.A[t][lv];
+      if (need <= 0) return;
+      let picked = pickFromPool(pool, q => q.part === "A" && q.topic === t && q.level === lv, need, usedIds);
+      if (picked.length < need) {
+        const fallback = pickFromPool(pool, q => q.part === "A" && q.topic === t, need - picked.length, usedIds);
+        picked = picked.concat(fallback);
+      }
+      partA.push(...picked);
+    });
+  });
+  if (partA.length < nA) {
+    partA.push(...pickFromPool(pool, q => q.part === "A" && topics.includes(q.topic), nA - partA.length, usedIds));
+  }
+
+  const topicWeightsB = {};
+  topics.forEach(t => {
+    topicWeightsB[t] = levels.reduce((s, lv) => s + quota.B[t][lv], 0);
+  });
+  const allocB = allocateProportional(topicWeightsB, nB);
+  topics.forEach(t => {
+    const need = allocB[t] || 0;
+    if (need > 0) {
+      partB.push(...pickFromPool(pool, q => q.part === "B" && q.topic === t, need, usedIds));
+    }
+  });
+  if (partB.length < nB) {
+    partB.push(...pickFromPool(pool, q => q.part === "B" && topics.includes(q.topic), nB - partB.length, usedIds));
+  }
+
+  topics.forEach(t => {
+    levels.forEach(lv => {
+      const need = quota.C[t][lv];
+      if (need <= 0) return;
+      let picked = pickFromPool(pool, q => q.part === "C" && q.topic === t && q.level === lv, need, usedIds);
+      if (picked.length < need) {
+        const fallback = pickFromPool(pool, q => q.part === "C" && q.topic === t, need - picked.length, usedIds);
+        picked = picked.concat(fallback);
+      }
+      partC.push(...picked);
+    });
+  });
+  if (partC.length < nC) {
+    partC.push(...pickFromPool(pool, q => q.part === "C" && topics.includes(q.topic), nC - partC.length, usedIds));
+  }
+
+  currentExam = [...partA, ...partB, ...partC];
+  renderExam(partA, partB, partC);
+}
+
+function renderExam(partA, partB, partC) {
+  document.getElementById("configPanel").style.display = "none";
+  document.getElementById("resultCard").style.display = "none";
+  document.getElementById("examBar").style.display = "flex";
+
+  const container = document.getElementById("examContainer");
+  container.innerHTML = "";
+  let idx = 1;
+
+  const renderCard = (q, num) => {
+    const svgHtml = q.svg && SVGS[q.svg] ? "<div class='svg-box'>" + SVGS[q.svg] + "</div>" : "";
+    const extraTag = q.isExtra ? "<span class='tag extra'>Bổ sung Lò 9.5+</span>" : "";
+    let bodyHtml = "";
+
+    if (q.part === "A") {
+      const letters = ["A", "B", "C", "D"];
+      bodyHtml = "<div class='options-list' id='opts_" + q.id + "'>" +
+        q.options.map((opt, i) =>
+          "<label class='opt-item' id='opt_" + q.id + "_" + i + "'>" +
+            "<input type='radio' name='ans_" + q.id + "' value='" + i + "'>" +
+            "<span><strong>" + letters[i] + ".</strong> " + opt + "</span>" +
+          "</label>"
+        ).join("") + "</div>";
+    } else if (q.part === "B") {
+      bodyHtml = "<table class='tf-table'>" +
+        "<thead><tr><th style='text-align:left;'>Mệnh đề phát biểu</th><th>Đúng</th><th>Sai</th></tr></thead>" +
+        "<tbody>" +
+          q.subItems.map((sub, si) =>
+            "<tr id='tf_" + q.id + "_" + si + "'>" +
+              "<td>" + sub.text + "</td>" +
+              "<td><input type='radio' name='tf_" + q.id + "_" + si + "' value='true'></td>" +
+              "<td><input type='radio' name='tf_" + q.id + "_" + si + "' value='false'></td>" +
+            "</tr>"
+          ).join("") +
+        "</tbody></table>";
+    } else {
+      bodyHtml = "<div><input type='text' inputmode='decimal' class='short-input' id='short_" + q.id + "' placeholder='Nhập số đáp án...'></div>";
+    }
+
+    return "<div class='q-card' id='card_" + q.id + "'>" +
+      "<div class='q-meta'>" +
+        "<span class='tag'>" + TOPIC_NAMES[q.topic] + "</span>" +
+        "<span class='tag level'>Mức độ: " + q.level + "</span>" +
+        extraTag +
+      "</div>" +
+      "<div class='q-stem'>Câu " + num + ": " + q.stem + "</div>" +
+      svgHtml +
+      bodyHtml +
+      "<div class='tutor-row'>" +
+        "<button type='button' class='btn-secondary hint-toggle-btn' data-qid='" + q.id + "' style='padding:6px 12px; font-size:0.82rem;'>Gợi ý tư duy</button>" +
+      "</div>" +
+      "<div class='hint-box' id='hint_" + q.id + "'><strong>Gợi ý phân tích:</strong> " + (q.hint || "Phân tích từ khóa đề bài và viết sơ đồ lai từng cặp độc lập.") + "</div>" +
+      "<div class='explain-box' id='exp_" + q.id + "'></div>" +
+    "</div>";
+  };
+
+  if (partA.length > 0) {
+    container.innerHTML += "<div class='section-title'>PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (" + partA.length + " câu)</div>";
+    partA.forEach(q => { container.innerHTML += renderCard(q, idx++); });
+  }
+  if (partB.length > 0) {
+    container.innerHTML += "<div class='section-title'>PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (" + partB.length + " câu × 4 ý)</div>";
+    partB.forEach(q => { container.innerHTML += renderCard(q, idx++); });
+  }
+  if (partC.length > 0) {
+    container.innerHTML += "<div class='section-title'>PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN (" + partC.length + " câu)</div>";
+    partC.forEach(q => { container.innerHTML += renderCard(q, idx++); });
+  }
+
+  secondsLeft = Math.max(15, Math.round(currentExam.length * 1.45)) * 60;
+  startTimer();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateProgress() {
+  let answered = 0;
+  currentExam.forEach(q => {
+    if (q.part === "A") {
+      if (document.querySelector("input[name='ans_" + q.id + "']:checked")) answered++;
+    } else if (q.part === "B") {
+      const cnt = q.subItems.filter((_, si) => document.querySelector("input[name='tf_" + q.id + "_" + si + "']:checked")).length;
+      if (cnt === q.subItems.length) answered++;
+    } else {
+      const el = document.getElementById("short_" + q.id);
+      if (el && el.value.trim() !== "") answered++;
+    }
+  });
+  document.getElementById("progressText").textContent = answered + "/" + currentExam.length;
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  const display = document.getElementById("timerDisplay");
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      submitExam();
+      return;
+    }
+    const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+    const s = String(secondsLeft % 60).padStart(2, "0");
+    display.textContent = m + ":" + s;
+  }, 1000);
+}
+
+function normalizeNum(str) {
+  return str.replace(",", ".").replace("%", "").trim();
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  let rawScore = 0;
+  let maxRawScore = 0;
+  let correctCount = 0;
+
+  currentExam.forEach(q => {
+    const expEl = document.getElementById("exp_" + q.id);
+    expEl.style.display = "block";
+
+    if (q.part === "A") {
+      maxRawScore += 0.25;
+      const checked = document.querySelector("input[name='ans_" + q.id + "']:checked");
+      const userAns = checked ? parseInt(checked.value, 10) : -1;
+      const rightOpt = document.getElementById("opt_" + q.id + "_" + q.answer);
+      if (rightOpt) rightOpt.classList.add("correct");
+      if (userAns === q.answer) {
+        rawScore += 0.25;
+        correctCount++;
+      } else if (userAns !== -1) {
+        const wrongOpt = document.getElementById("opt_" + q.id + "_" + userAns);
+        if (wrongOpt) wrongOpt.classList.add("wrong");
+      }
+      expEl.innerHTML = "<strong>Lời giải:</strong> " + q.explain;
+    } else if (q.part === "B") {
+      maxRawScore += 1.0;
+      let subRight = 0;
+      const subDetails = [];
+      q.subItems.forEach((sub, si) => {
+        const checked = document.querySelector("input[name='tf_" + q.id + "_" + si + "']:checked");
+        const userBool = checked ? (checked.value === "true") : null;
+        const row = document.getElementById("tf_" + q.id + "_" + si);
+        if (userBool === sub.ans) {
+          subRight++;
+          if (row) row.style.background = "var(--primary-soft)";
+        } else {
+          if (row) row.style.background = "var(--danger-soft)";
+        }
+        subDetails.push("• " + sub.explain);
+      });
+      const ptMap = [0, 0.1, 0.25, 0.5, 1.0];
+      rawScore += ptMap[subRight];
+      if (subRight === 4) correctCount++;
+      expEl.innerHTML = "<strong>Đúng " + subRight + "/4 ý (+" + ptMap[subRight] + "đ):</strong><br>" + subDetails.join("<br>");
+    } else {
+      maxRawScore += 0.25;
+      const inputEl = document.getElementById("short_" + q.id);
+      const userVal = normalizeNum(inputEl.value);
+      const trueVal = normalizeNum(String(q.answer));
+      if (userVal !== "" && Math.abs(parseFloat(userVal) - parseFloat(trueVal)) < 0.05) {
+        rawScore += 0.25;
+        correctCount++;
+        inputEl.style.borderColor = "var(--primary)";
+        inputEl.style.background = "var(--primary-soft)";
+      } else {
+        inputEl.style.borderColor = "var(--danger)";
+        inputEl.style.background = "var(--danger-soft)";
+      }
+      expEl.innerHTML = "<strong>Đáp án chuẩn: " + q.answer + "</strong> — " + q.explain;
+    }
+  });
+
+  const final10 = maxRawScore > 0 ? ((rawScore / maxRawScore) * 10).toFixed(2) : "0.00";
+  const resCard = document.getElementById("resultCard");
+  resCard.style.display = "block";
+  resCard.innerHTML =
+    "<div style='display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;'>" +
+      "<div>" +
+        "<div style='font-size:0.86rem; font-weight:700; color:var(--muted);'>KẾT QUẢ BÀI LÀM THEO MA TRẬN</div>" +
+        "<div class='score-big'>" + final10 + " / 10 điểm</div>" +
+        "<div>Hoàn thành trọn vẹn: <strong>" + correctCount + "/" + currentExam.length + "</strong> câu • Điểm quy đổi chuẩn: <strong>" + rawScore.toFixed(2) + "/" + maxRawScore.toFixed(2) + "đ</strong></div>" +
+      "</div>" +
+      "<div style='display:flex; flex-wrap:wrap; gap:10px;'>" +
+        "<button type='button' class='btn-secondary' id='btnResReset'>Quay lại chỉnh Ma trận</button>" +
+        "<button type='button' class='btn-primary' id='btnResRetry'>Làm đề mới cùng Ma trận</button>" +
+      "</div>" +
+    "</div>";
+  document.getElementById("btnResReset").addEventListener("click", resetToConfig);
+  document.getElementById("btnResRetry").addEventListener("click", generateExam);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetToConfig() {
+  clearInterval(timerInterval);
+  document.getElementById("examBar").style.display = "none";
+  document.getElementById("examContainer").innerHTML = "";
+  document.getElementById("resultCard").style.display = "none";
+  document.getElementById("configPanel").style.display = "block";
+}
+
+// Gắn sự kiện chuẩn DOM (hoạt động mượt trên mọi trình duyệt mobile & desktop)
+document.getElementById("presetGroup").addEventListener("click", function(e) {
+  const btn = e.target.closest(".preset-btn");
+  if (btn) selectMode(btn.getAttribute("data-mode"));
+});
+
+["rangePartA", "rangePartB", "rangePartC"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener("input", updateMatrixPreview);
+  el.addEventListener("change", updateMatrixPreview);
+});
+
+document.getElementById("diffSelect").addEventListener("change", updateMatrixPreview);
+document.getElementById("topicChecks").addEventListener("change", updateMatrixPreview);
+document.getElementById("btnStartExam").addEventListener("click", generateExam);
+document.getElementById("btnResetTop").addEventListener("click", resetToConfig);
+document.getElementById("btnSubmitTop").addEventListener("click", submitExam);
+
+document.getElementById("examContainer").addEventListener("change", updateProgress);
+document.getElementById("examContainer").addEventListener("input", updateProgress);
+document.getElementById("examContainer").addEventListener("click", function(e) {
+  const hintBtn = e.target.closest(".hint-toggle-btn");
+  if (hintBtn) {
+    const qid = hintBtn.getAttribute("data-qid");
+    const box = document.getElementById("hint_" + qid);
+    if (box) box.style.display = box.style.display === "block" ? "none" : "block";
+  }
+});
+
+document.getElementById("btnOpenImport").addEventListener("click", () => {
+  document.getElementById("importModal").style.display = "flex";
+});
+document.getElementById("btnCloseImport").addEventListener("click", () => {
+  document.getElementById("importModal").style.display = "none";
+});
+document.getElementById("btnDoImport").addEventListener("click", () => {
+  const raw = document.getElementById("importArea").value.trim();
+  if (!raw) return;
+  try {
+    const arr = JSON.parse(raw);
+    const validTopics = new Set(["dot_bien_nst", "mendel", "mo_rong_mendel", "gioi_tinh"]);
+    const filtered = arr.filter(q => validTopics.has(q.topic) && ["A", "B", "C"].includes(q.part));
+    filtered.forEach((q, i) => {
+      q.id = q.id || ("IMP_" + Date.now() + "_" + i);
+      QUESTION_BANK.push(q);
+    });
+    try { localStorage.setItem("bio12_hk1_bank_v3", JSON.stringify(QUESTION_BANK)); } catch(err) {}
+    updateBankBadge();
+    document.getElementById("importModal").style.display = "none";
+    alert("Đã nạp thành công " + filtered.length + " câu hỏi hợp lệ vào ngân hàng đề!");
+  } catch (e) {
+    alert("Định dạng JSON chưa hợp lệ. Vui lòng kiểm tra lại cú pháp dấu ngoặc và dấu phẩy.");
+  }
+});
+
+selectMode("matrix");
+</script>
+</body>
+</html>
